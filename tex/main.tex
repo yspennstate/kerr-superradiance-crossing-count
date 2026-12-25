@@ -1,0 +1,555 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\hypersetup{
+  pdftitle={Global Count of Growing Massive Scalar Modes Above Kerr Synchronization, Sharp Dipole Ceiling, and Validated Near-Extremal Growth Laws},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Mathematical Physics, General Relativity, Kerr Superradiance},
+  pdfkeywords={Kerr black hole, superradiance, massive Klein-Gordon equation, scalar clouds, near-extremal black holes, interval arithmetic, GWTC-3, Cygnus X-1}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ReP}{\operatorname{Re}}
+\newcommand{\ImP}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+
+\numberwithin{equation}{section}
+
+\title{Global Count of Growing Massive Scalar Modes Above Kerr Synchronization, Sharp Dipole Ceiling, and Validated Near-Extremal Growth Laws}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+For a free massive scalar field on asymptotically flat subextremal Kerr spacetime, we fix azimuthal number $m\ge 1$ and mass $\mu$ above the horizon synchronization frequency $k=m\Omega_H$. A holomorphic contour product over angular eigenvalues proves that the total multiplicity of growing separated frequencies equals the number of real synchronized scalar clouds at strictly higher mass, confirming global persistence without assuming simple angular eigenvalues. Square completion and a trial state enclose the top cloud through two small-spin orders, while all-spin monotonicity determines the sharp uniform ceiling, certified for the dipole within $2\times 10^{-9}$ around $M\mu_{\sup}\simeq 0.5255087900$. Near extremality we prove a uniform relative dipole growth asymptotic, a convergent three-variable expansion in $(d^\nu,d\log(1/d),d)$, an explicit $<0.9\%$ error bound on $0<d\le 2\times 10^{-6}$, the sharp single-mode uniqueness threshold, and a $768$-bit validated one-percent crossing near $d\simeq 1.312\times 10^{-4}$, confronted with GWTC-3 and X-ray binary catalogs.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 83C57; Secondary 34L15, 34M35, 35P15, 83C35.\\
+\textbf{Keywords:} Kerr black hole, superradiant instability, massive scalar clouds, Klein--Gordon equation, near-extremal asymptotics, validated ball arithmetic, GWTC-3, Cygnus X-1.
+
+\section{Introduction, separated system, and main theorems}\label{sec:intro}
+
+\subsection{Background, conventions, and scope}\label{sec:scope}
+The superradiant instability of a free massive scalar field on subextremal Kerr spacetime produces exponentially growing bound-state modes above the horizon synchronization frequency. Prior work developed continued-fraction bound-state spectra~\cite{Dol07}, near-horizon matching and extremal scalar clouds~\cite{HH09,Hod12,Hod13,Hod16}, rigorous growing modes near onset~\cite{SR14}, numerical cloud-boundary maps~\cite{HLZL18}, next-order small-mass approximations~\cite{BXZ22}, continued-fraction critical-mass fits~\cite{RRB24}, Kerr--Newman polynomial resonance prescriptions~\cite{BG26}, and fixed-ratio exterior-well versus cloud separations~\cite{Che26} (see also~\cite{Ros10} on extremal matching poles and~\cite{XH25} on nonlinear self-interactions). In~\cite{SR14}, Shlapentokh-Rothman proved local emergence of growing modes below each synchronized bound state and anticipated persistence as the mass decreases toward synchronization~\cite[\S5, fn.~12]{SR14}, leaving open global continuation across complex angular collisions, explicit all-spin growth windows, the sharp uniform mass ceiling across all subextremal spins, and uniform relative error bounds for near-extremal dipole growth rates down to the cloud slope.
+
+Working in geometric units $G=c=M=1$ (so $\mu$ and $\omega$ denote dimensionless $M\mu$ and $M\omega$), fix dimensionless Kerr spin $0<a<1$ and azimuthal integer $m\ge 1$. Set \leavevmode\phantomsection\label{nt:kerrbasic}
+\[
+e:=\sqrt{1-a^2},\quad p_{\mathrm{h}}:=1+e,\quad q_{\mathrm{h}}:=1-e,\quad d:=2e,\quad x:=r-p_{\mathrm{h}},\quad \Delta:=x(x+d),
+\]
+$k:=m a/(2p_{\mathrm{h}})=m\Omega_H$, $h:=k^2$, and $v:=\mu^2$. With mode ansatz $e^{im\phi-i\omega t_{\mathrm{BL}}}S(\theta)R(r)$, $u:=\cos\theta$, $P_{\mathrm{a}}:=1-u^2$, and $B_{\mathrm{r}}:=r^2+a^2$, the exact separated Klein--Gordon system reads
+\begin{equation}\label{eq:sep_sys}
+\begin{aligned}
+-(P_{\mathrm{a}} S')'+\left(\frac{m^2}{P_{\mathrm{a}}}+z_{\mathrm{a}} u^2\right)S &= A S,\qquad z_{\mathrm{a}}:=a^2(v-\omega^2),\\
+(\Delta R')' &= Q R,\qquad Q:=A+vr^2+a^2\omega^2-2am\omega-\frac{(B_{\mathrm{r}}\omega-am)^2}{\Delta}.
+\end{aligned}
+\end{equation}
+We require $S/P_{\mathrm{a}}^{m/2}$ regular at $u=\pm 1$, $R=x^{-2ip_{\mathrm{h}}(\omega-k)/d}$ times a regular nonzero factor at $x=0$ (ingoing horizon condition), and exponential decay as $x\to\infty$. A mode is \emph{growing} if $\ImP\omega>0$, and a \emph{cloud} is a nontrivial bound solution at synchronization $\omega=k$ with $v>h$. For real $z_{\mathrm{a}}$, let \leavevmode\phantomsection\label{nt:A0Lt}$A_0(z_{\mathrm{a}})$ denote the lowest regular angular eigenvalue. For $t:=v-h>0$, define the synchronized lowest-angular radial potential and quadratic form
+\begin{equation}\label{eq:Et_form}
+V_t(x) := A_0(a^2 t)+tr^2-2hr-4h+\frac{4dh}{x+d},\quad E_t[f]:=\int_0^\infty\bigl(\Delta|f'|^2+V_t|f|^2\bigr)\,dx,\quad L(t):=\inf_{\|f\|_2=1}E_t[f],
+\end{equation}
+over smooth compactly supported tests $f\in C_c^\infty(0,\infty)$.
+
+All results concern the linear separated scalar wave problem~\eqref{eq:sep_sys} on fixed subextremal Kerr backgrounds. No nonlinear backreaction, self-interaction, spin-down history, or model-independent particle exclusion is assumed. Theorems~\ref{thm:global_count}--\ref{thm:threevar}, \ref{thm:uniqueness}, and \cref{cor:fixed_spin_uniq} are proved purely analytically; \cref{cor:dipole_cert} uses exact rational Schur inequalities, \cref{thm:thm10_local} uses a certified $396$-disk circular ball check (\texttt{data/\allowbreak local\_\allowbreak disks.csv}), and \cref{thm:thm12_crossing} uses $768$-bit \texttt{python-flint} ARB validated radial integration (\texttt{code/\allowbreak certify\_\allowbreak superradiance.py}).
+
+\subsection{Main theorems}\label{sec:main_thms}
+
+\begin{theorem}[Global crossing count and persistence]\label{thm:global_count}
+For every $0<a<1$, $m\ge 1$, and $v>h$, the number of growing separated frequencies of~\eqref{eq:sep_sys}, counted by joint angular-radial multiplicity via the holomorphic contour product $\cP(\omega,v)$ of \cref{sec:count}, equals
+\begin{equation}\label{eq:global_count}
+N(v) = \#\bigl\{(v',A): v'>v,\ (k,v',A)\text{ is a cloud}\bigr\} < \infty.
+\end{equation}
+Each distinct angular eigenvalue at a cloud contributes one to the jump. Every cloud $(k,v_c,A_c)$ continues as a continuous growing pair $(\omega(v),A(v))$ down to every $v\in(h,v_c)$. Moreover, there is a unique $t_*>0$ with $L(t_*)=0$, the top cloud lies at $v_c:=h+t_*$, and a growing mode exists if and only if $h<v<h+t_*$.
+\end{theorem}
+
+\begin{theorem}[Explicit two-order windows]\label{thm:windows}
+Set \leavevmode\phantomsection\label{nt:betapm}$n_{\mathrm{q}}:=m+1$, $D_{\mathrm{q}}:=2m+1$, and let $\beta_->0$ be the unique positive root of
+\begin{equation}\label{eq:beta_minus}
+\left(p_{\mathrm{h}}^2+\frac{a^2}{2m+3}\right)\beta^3 + \left(D_{\mathrm{q}}p_{\mathrm{h}}+\frac{d}{2}+\frac{4dh}{m}\right)\beta^2 + \bigl[D_{\mathrm{q}}n_{\mathrm{q}}-(2p_{\mathrm{h}}+4)h\bigr]\beta - D_{\mathrm{q}}h = 0.
+\end{equation}
+Whenever $D_{\mathrm{q}}^2\ge 24h$, set $b_{\mathrm{u}}:=(\sqrt{D_{\mathrm{q}}^2-24h}-1)/2$ and $\beta_+:=2h/(\sqrt{(b_{\mathrm{u}}+1)^2+4h}+b_{\mathrm{u}}+1)$. Then
+\begin{equation}\label{eq:window_ineq}
+\beta_-^2 < t_* \le \beta_+^2,
+\end{equation}
+with $t_*<6h$ always holding when $D_{\mathrm{q}}^2<24h$. Writing $L_\mu:=\sqrt{h+\beta_-^2}$ and $U_\mu:=\sqrt{h+\beta_+^2}$, the open interval $(k,L_\mu]$ guarantees growth and $[U_\mu,\infty)$ excludes the entire $m$-sector. As $a\downarrow 0$ at fixed $m$,
+\begin{equation}\label{eq:small_spin}
+t_* = \frac{h^2}{n_{\mathrm{q}}^2} + \frac{2(4m+5)}{D_{\mathrm{q}}n_{\mathrm{q}}^4}h^3 + O_m(h^4),
+\end{equation}
+so~\eqref{eq:window_ineq} resolves both leading and next-to-leading orders in $h$.
+\end{theorem}
+
+\begin{theorem}[Sharp uniform all-spin ceiling]\label{thm:ceiling}
+Set \leavevmode\phantomsection\label{nt:HTm}$H_m:=m^2/4$, and for $T>0$ define $c_{\mathrm{ex}}(T):=\max\{1/2,(H_m-T)/\sqrt{T}\}$ and $F_m(T):=A_0(T)+T-6H_m-c_{\mathrm{ex}}(T)(c_{\mathrm{ex}}(T)-1)$. Then $F_m$ has a unique positive zero $T_m$, $t_*(a)$ increases strictly in $a\in(0,1)$ with $t_*(a)<T_m$, and
+\begin{equation}\label{eq:sharp_ceil}
+h + t_*(a) < H_m + T_m \qquad (0<a<1),\qquad \lim_{a\uparrow 1}\bigl(h+t_*(a)\bigr) = H_m + T_m.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Certified dipole all-spin ceiling]\label{cor:dipole_cert}
+For the dipole $m=1$, exact rational Schur bounds certify
+\begin{equation}\label{eq:dip_cert}
+0.525508789 < \sup_{0<a<1} M\mu = \sqrt{\tfrac{1}{4}+T_1} < 0.525508791,
+\end{equation}
+and $768$-bit \texttt{python-flint} ARB elimination refines this to $M\mu_{\sup}=0.525508790021474\dots$ ($T_1=0.026159488389834\dots$).
+\end{corollary}
+
+For the near-extremal dipole ($m=1$), fix $T:=T_1$, $v_0:=1/4+T$, $\beta:=\sqrt{T}$, $b:=c_{\mathrm{ex}}(T)-1\in(0,1/2)$, \leavevmode\phantomsection\label{nt:nearext}$\nu:=2b\simeq 0.767923369306$, $R_0(x):=x^b e^{-\beta x}$, $j_{\mathrm{a}}:=A_0'(T)$, $N_0:=\int_0^\infty R_0^2\,dx$, $U_0:=\int_0^\infty[(1+x)^2+j_{\mathrm{a}}]R_0^2\,dx$, $B_0:=\int_0^\infty[x^2+4x+7+j_{\mathrm{a}}+4/x]R_0^2\,dx$, and $l_{\mathrm{s}}:=U_0/B_0\simeq 0.759834809886$. Let $f_{\mathrm{in}}$ be the unit ingoing solution (leading factor $y^{-2i\zeta}$) of the inner equation
+\begin{equation}\label{eq:inner_ode}
+\bigl(y(y+1)f'\bigr)' = \left[b(b+1)+\frac{1-4\zeta}{y+1}-\frac{4\zeta^2}{y(y+1)}\right]f,
+\end{equation}
+with large-$y$ connection expansion $f_{\mathrm{in}}=\alpha(\zeta)f_++\chi(\zeta)f_-$ ($f_+=y^b(1+a_1/y+\cdots)$, $f_-=y^{-1-b}(1+\cdots)$) and \leavevmode\phantomsection\label{nt:G1}$G_1(\zeta):=-(1+\nu)\chi(\zeta)/\alpha(\zeta)$.
+
+\begin{theorem}[Uniform near-extremal dipole growth]\label{thm:near_ext}
+As $d=2\sqrt{1-a^2}\downarrow 0$, the top dipole cloud obeys
+\begin{equation}\label{eq:vc_asymp}
+v_c = v_0 - \frac{d}{4l_{\mathrm{s}}} - \frac{G_1(0)}{U_0}d^{1+\nu} + O(d^2),\qquad G_1(0)<0.
+\end{equation}
+For any fixed $S>0$ and all sufficiently small $d>0$, the simple top growing mode continues over the entire interval $v=v_c-ds$ ($0\le s\le S$) with
+\begin{equation}\label{eq:w_unif}
+\frac{\omega-k}{d} = -l_{\mathrm{s}}s + \frac{d^\nu}{B_0}\bigl[G_1(-l_{\mathrm{s}}s)-G_1(0)\bigr] + O_S(ds),
+\end{equation}
+and hence, uniformly across $0\le s\le S$ (taking $-\ImP\,d\omega/dv$ at $s=0$),
+\begin{equation}\label{eq:growth_unif}
+\frac{\ImP\omega}{(v_c-v)d^\nu} = \frac{2l_{\mathrm{s}}}{B_0|\alpha(-l_{\mathrm{s}}s)|^2} + O_S(d^{1-\nu}).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Fractional and logarithmic growth corrections]\label{cor:frac_log}
+Put $z_0:=-l_{\mathrm{s}}s$, $\eta_*:=-1/(4l_{\mathrm{s}})$, $\eta_0:=\eta_*-s$, $I_{\mathrm{g}}(z):=\ImP G_1(z)$, $D_{\mathrm{g}}(z):=\ReP(G_1(z)-G_1(0))$, $a_1(z):=(b^2-1+4z)/(2b)$, and $K_0(\eta,z):=2\beta a_1(z)-\beta(1+2b)-[\eta(1+j_{\mathrm{a}})-(z-1/4)(7+j_{\mathrm{a}})-\beta(b+1)]$. Uniformly on $0\le s\le S$ (continuous limits at $s=0$),
+\begin{equation}\label{eq:frac_log}
+\frac{\ImP\omega}{(v_c-v)d^\nu} = \frac{I_{\mathrm{g}}(z_0)}{s B_0} + d^\nu\frac{(D_{\mathrm{g}}I_{\mathrm{g}})'(z_0)}{s B_0^2} + d\log(1/d)\,\frac{I_{\mathrm{g}}(z_0)}{s B_0}\frac{2K_0(\eta_0,z_0)}{1+\nu} + O_S(d).
+\end{equation}
+\end{corollary}
+
+\begin{theorem}[Convergent three-variable expansion]\label{thm:threevar}
+For $0\le s\le 1$, set $P_{\mathrm{lead}}(s):=I_{\mathrm{g}}(z_0)/(sB_0)$, \leavevmode\phantomsection\label{nt:Erel}$q_{\mathrm{f}}:=d^\nu$, $L_{\mathrm{f}}:=d\log(1/d)$, and $E(d,s):=\ImP\omega/[(v_c-v)d^\nu P_{\mathrm{lead}}(s)]-1$. Then $E$ is the restriction of a real-analytic power series in the three independent variables $(q_{\mathrm{f}},L_{\mathrm{f}},d)$ with uniform positive convergence radius across $0\le s\le 1$:
+\begin{equation}\label{eq:threevar}
+E(d,s) = C_1 q_{\mathrm{f}} + C_2 L_{\mathrm{f}} + C_3 d + C_4 q_{\mathrm{f}}^2 + C_5 q_{\mathrm{f}}L_{\mathrm{f}} + \cR(d,s),
+\end{equation}
+where $C_1=(D_{\mathrm{g}}I_{\mathrm{g}})'/(B_0I_{\mathrm{g}})$, $C_2=2K_0(\eta_0,z_0)/(1+\nu)$, $C_3$, $C_4$, and $C_5$ are determined solely by $d=0$ solutions and connection derivatives (\cref{sec:threevar}), the top cloud extends to $v_c=v_0+d\eta_*-d q_{\mathrm{f}} G_1(0)/U_0-d^2 h_1(\eta_*,0)/U_0+O(d^2 q_{\mathrm{f}}\log(1/d))$, and $\cR$ collects the remaining terms of the series.
+\end{theorem}
+
+\begin{theorem}[Uniform $<0.9\%$ error on $0<d\le 2\times 10^{-6}$]\label{thm:thm10_local}
+For every $0<d\le 2\times 10^{-6}$ and $0\le s\le 1$, the top dipole growing branch is unique and simple, and obeys (with the slope convention at $s=0$)
+\begin{equation}\label{eq:local_1pct}
+|E(d,s)| < 0.009,\qquad \left|\frac{\omega-k}{d}+l_{\mathrm{s}}s\right| < 0.00026 s\quad (s>0),
+\end{equation}
+certified via $396$ circular complex disks covering $\dist(z,[-0.79,0])\le 0.002$ (\texttt{data/\allowbreak local\_\allowbreak disks.csv}).
+\end{theorem}
+
+\begin{theorem}[Sharp uniform single-mode uniqueness threshold]\label{thm:uniqueness}
+For $m=1$, let \leavevmode\phantomsection\label{nt:T2}$T^{(2)}\in(0.0102,0.0103)$ be the unique positive solution of
+\begin{equation}\label{eq:T2_eq}
+\frac{1/4-u}{\sqrt{u}} = \frac{3}{2} + \sqrt{A_0(u)+u-\frac{5}{4}}
+\end{equation}
+($1/4+T^{(2)}\simeq 0.2602103282$). At every subextremal spin $0<a<1$ and $v\ge 1/4+T^{(2)}$, there is at most one growing $m=1$ frequency (counting multiplicity). Conversely, for every $1/4<v<1/4+T^{(2)}$, there are at least two growing frequencies for all spins sufficiently close to $1$. In particular, for $0<d\le 0.005$, the top branch is unique and simple across $0\le s\le 1$.
+\end{theorem}
+
+\begin{corollary}[Fixed-spin guaranteed single-frequency window]\label{cor:fixed_spin_uniq}
+For $m=1$ and $0<a<1$, set $C_{\mathrm{s}}:=3/2+\sqrt{9/4-(6+2e)h}$, $\beta_{\mathrm{s}}:=2h/(\sqrt{C_{\mathrm{s}}^2+4h}+C_{\mathrm{s}})$, and \leavevmode\phantomsection\label{nt:Smu}$S_\mu:=\sqrt{h+\beta_{\mathrm{s}}^2}$. Then $M\mu\ge S_\mu$ admits at most one growing $m=1$ frequency; whenever $S_\mu\le L_\mu$, every $M\mu\in[S_\mu,L_\mu]$ has exactly one growing $m=1$ frequency.
+\end{corollary}
+
+\begin{theorem}[Validated one-percent shortfall crossing]\label{thm:thm12_crossing}
+Set
+\[
+d_- := 0.0001312180834430712739301,\qquad d_+ := 0.0001312180834430712739302,
+\]
+with $\delta_d:=d_+-d_-=10^{-25}$. Certified $768$-bit \texttt{python-flint} ARB radial integration (\texttt{code/\allowbreak certify\_\allowbreak super\-radiance.py}, \texttt{data/\allowbreak certified.csv}) establishes $E(0.00013,1)>-0.01>E(0.000133,1)$, a unique crossing $E(d_\times,1)=-0.01$ on $[d_-,d_+]$ (strictly interior), and uniform bracket derivatives
+\begin{equation}\label{eq:thm12_derivs}
+-69 < \partial_d E(d,1) < -68,\qquad -0.007 < \partial_s E(d,1) < -0.006\qquad (d\in[d_-,d_+]).
+\end{equation}
+In particular, $s=1$ is a strict one-sided local maximizer of $|E(d,s)|$ across the crossing bracket.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bounds_and_ceilings.pdf}
+\caption{\textbf{(a)} Explicit dipole windows $[L_\mu,U_\mu]$ (\cref{thm:windows}), exact continued-fraction top clouds ($a=0.70,0.95,0.999$), leading small-spin approximation, and the sharp all-spin ceiling $M\mu_{\sup}\simeq 0.52550879$ (\cref{thm:ceiling,cor:dipole_cert}). \textbf{(b)} Sharp uniform all-spin ceilings $\sqrt{H_m+T_m}$ compared to extremal synchronization $m/2$ for $m=1,\dots,4$.}
+\label{fig:bounds_ceil}
+\end{figure}
+
+\section{Global crossing count, persistence, and all-spin ceilings}\label{sec:count}
+
+\subsection{Holomorphic matching determinants and angular confinement}\label{sec:det_setup}
+At the regular singular points $u=\pm 1$ (indicial roots $\pm m/2$) and $x=0$ (indicial roots $\pm(-2ip_{\mathrm{h}}(\omega-k)/d)$), standard Frobenius majorant bounds construct holomorphic regular angular solutions $S_\pm(u;A,z_{\mathrm{a}})$ and the unit ingoing horizon solution $I(x;A,\omega,v)$ on neighborhoods of compact sets with $\ImP\omega\ge 0$, yielding the angular determinant \leavevmode\phantomsection\label{nt:GWdet}$G_{\mathrm{a}}(A,z_{\mathrm{a}}):=P_{\mathrm{a}}(S_-S_+'-S_-'S_+)$. At infinity, setting $\lambda_{\infty}:=\sqrt{v-\omega^2}$ ($\ReP\lambda_\infty>0$ on a neighborhood of $|\omega|\le k$, $\ImP\omega\ge 0$ for $v>h$) and $Y_{\mathrm{r}}:=\sqrt{\Delta}R$, the Riccati/Volterra integral $f_\infty(r)=1+\int_r^\infty\int_s^\infty[J_\infty(l)/J_\infty(s)]^2 U_\infty(l)f_\infty(l)\,dl\,ds$ with $J_\infty:=e^{-\lambda_\infty r}r^{(2\omega^2-v)/\lambda_\infty}$ contracts for large $r$, producing the unique holomorphic decaying branch $D_\infty:=J_\infty f_\infty/\sqrt{\Delta}$ and radial Wronskian $W_{\mathrm{r}}(A,\omega,v):=\Delta(I D_\infty'-I'D_\infty)$. Joint modes are precisely simultaneous zeros $G_{\mathrm{a}}=W_{\mathrm{r}}=0$.
+
+At $z_{\mathrm{a}}=0$, the angular operator has orthonormal eigenpolynomials $E_\ell$ with eigenvalues $\ell(\ell+1)$ ($\ell\ge m$). Projecting~\eqref{eq:sep_sys} yields the Gershgorin disk confinement
+\begin{equation}\label{eq:ang_gersh}
+\sum_{\ell\ge m}|\ell(\ell+1)-A|^2|\langle E_\ell,S\rangle|^2 \le |z_{\mathrm{a}}|^2.
+\end{equation}
+For real $z_{\mathrm{a}}$, every zero of $G_{\mathrm{a}}$ is real and simple with $dA/dz_{\mathrm{a}}=\int u^2 S^2/\int S^2\in[0,1]$; testing $P_{\mathrm{a}}^{m/2}$ against the ground state gives $m(m+1)\le A_0(z_{\mathrm{a}})\le m(m+1)+z_{\mathrm{a}}/(2m+3)$ for $z_{\mathrm{a}}\ge 0$.
+
+For any growing mode ($\omega=\xi_{\mathrm{r}}+i\gamma_{\mathrm{i}}$, $\gamma_{\mathrm{i}}>0$), normalize $\|S\|_2=1$ and set $s_{\mathrm{a}}:=\int P_{\mathrm{a}}|S|^2$, $J_0:=\int(P_{\mathrm{a}}|S'|^2+m^2|S|^2/P_{\mathrm{a}})$, $C_{\mathrm{r}}:=B_{\mathrm{r}}^2/\Delta-a^2 s_{\mathrm{a}}>0$, and $D_{\mathrm{r}}:=2amr/\Delta$. Since $kC_{\mathrm{r}}-D_{\mathrm{r}}=k[(r+p_{\mathrm{h}})B_{\mathrm{r}}/(r-q_{\mathrm{h}})+2p_{\mathrm{h}}-a^2 s_{\mathrm{a}}]>0$, the imaginary part of the integrated radial equation gives $\xi_{\mathrm{r}}\int C_{\mathrm{r}}|R|^2=\int D_{\mathrm{r}}|R|^2$, forcing $0<\xi_{\mathrm{r}}<k$; the real part gives $|\omega|^2<k\xi_{\mathrm{r}}<k^2$ and the synchronized energy identity
+\begin{equation}\label{eq:energy_id}
+0 = \int_0^\infty\left\{\Delta|R'|^2+\left[J_0+a^2t(1-s_{\mathrm{a}})+tr^2-2hr-4h+\frac{4dh}{x+d}+C_{\mathrm{r}}|\omega-k|^2\right]|R|^2\right\}dx.
+\end{equation}
+For real $\omega\in[-k,k]$, horizon flux conservation $\ImP(\overline{R}\Delta R')=-2p_{\mathrm{h}}(\omega-k)=0$ forces $\omega=k$. Since $tr^2-2hr\ge -h^2/t$ and $2hr+4h\le 6hr^2$ ($r\ge 1$), every cloud or growing mode with $t>0$ obeys $J_0\le 4h+h^2/t$, $|A|\le 4h+h^2/t+a^2(v+h)$, and $t<6h$.
+
+\subsection{Proof of \cref{thm:global_count,thm:windows,thm:ceiling} and \cref{cor:dipole_cert}}\label{sec:count_proofs}
+
+\begin{proof}[Proof of \cref{thm:global_count}]
+On a compact $v$-interval in $(h,\infty)$ extended past $t=6h$, pick an angular contour $|A|=R_0$ midway between consecutive eigenvalues $\ell(\ell+1)$ and $(\ell+1)(\ell+2)$ with half-gap $\ell+1>\sup|z_{\mathrm{a}}|$ and radius $R_0$ exceeding the confinement bound. Define the contour product
+\[
+\cP(\omega,v) := \prod_{G_{\mathrm{a}}(A,z_{\mathrm{a}})=0,\,|A|<R_0} W_{\mathrm{r}}(A,\omega,v)
+\]
+(repeated by angular multiplicity). Its power sums $\frac{1}{2\pi i}\oint_{|A|=R_0}W_{\mathrm{r}}^j(G_{\mathrm{a},A}/G_{\mathrm{a}})\,dA$ are holomorphic in $(\omega,v)$ even across angular eigenvalue collisions, so elementary symmetric recursion proves $\cP$ is holomorphic on a neighborhood of the closed upper half-disc $|\omega|\le k,\ImP\omega\ge 0$, with $\cP(0,v)\neq 0$. Thus $\cP(\cdot,v)$ has finitely many zeros, and the count in $\{\ImP\omega>0\}$ changes only when a root crosses $\omega=k$. At any cloud $(k,v_c,A_c)$, angular zeros are simple and real; rescaling $I=D_\infty=R$ with $R(0)=1$, differentiating along the angular branch gives $Q_v=r^2+a^2(1-s_{\mathrm{a}})>0$, $Q_\omega=-2(kC_{\mathrm{r}}-D_{\mathrm{r}})<0$, $U_{\mathrm{c}}:=\int Q_v R^2>0$, $V_{\mathrm{c}}:=\int Q_\omega R^2<0$, and Wronskian derivatives
+\begin{equation}\label{eq:crossing_dir}
+W_{\mathrm{r},v} = -U_{\mathrm{c}},\qquad W_{\mathrm{r},\omega} = 2ip_{\mathrm{h}}-V_{\mathrm{c}},\qquad \frac{d\omega}{dv} = \frac{U_{\mathrm{c}}(-V_{\mathrm{c}}-2ip_{\mathrm{h}})}{V_{\mathrm{c}}^2+4p_{\mathrm{h}}^2}.
+\end{equation}
+Thus every cloud produces a simple crossing entering $\{\ImP\omega>0\}$ as $v$ decreases, isolated in $v$ because $W_{\mathrm{r},v}\neq 0$. Starting from $N(v)=0$ at $t>6h$ and decreasing $v$ proves~\eqref{eq:global_count}.
+
+To prove global persistence of each cloud down to $h$ without assuming simplicity at interior collisions, isolate any interior growing pair $(\omega_*,A_*)$ by first choosing a circle in $A$ free of other zeros, then shrinking a disc in $\omega$ inside $\{\ImP\omega>0\}$. The restricted product has constant multiplicity $n$ and analytic power sums $s_j(v)$ ($s_0=n$). On a one-sided interval below $v_*$, let $b_{\mathrm{d}}$ be the maximum number of distinct frequency roots; the analytic Hankel determinant $\det(s_{i+j})_{0\le i,j<b_{\mathrm{d}}}$ vanishes iff fewer than $b_{\mathrm{d}}$ distinct roots occur, so it is nonvanishing on a shortened one-sided interval, where each distinct root continues analytically inside its own isolating circle. For the chosen branch $\omega(v)$, either $z_{\mathrm{a}}(v)$ stays constant (keeping $A_*$) or distinct angular roots continue analytically on a shortened interval and at least one branch satisfies $W_{\mathrm{r}}(A_j(v),\omega(v),v)\equiv 0$ since finitely many isolated zero sets cannot cover an interval. Compactness plus~\eqref{eq:crossing_dir} (which forbids real limits from above) extends every branch past any interior infimum $v_0>h$, continuing down to all $v\in(h,v_c)$.
+
+Finally, $L(t)$ in~\eqref{eq:Et_form} is continuous, strictly increasing ($L(t_2)-L(t_1)\ge p_{\mathrm{h}}^2(t_2-t_1)$), positive at $t=6h$, and negative for small $t>0$ (scaling a unit test on $(1,2)$ to $(X,2X)$ makes $-2hr$ dominate). Direct compactness at the unique zero $t_*$ (controlling $x\to 0$ via $|f(x)|\le |f(1)|+(\int\Delta|f'|^2)^{1/2}(|\log x|/d)^{1/2}$ and $x\to\infty$ via $\int r^2|f|^2$) produces a unit minimizer solving $(\Delta R')'=V_{t_*}R$, hence the top cloud at $v_c=h+t_*$, completing~\eqref{eq:global_count}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:windows}]
+Testing $f(x)=x^m e^{-\beta x}$ ($t=\beta^2$, $\langle x\rangle=D_{\mathrm{q}}/(2\beta)$, $\langle 1/x\rangle=\beta/m$, $\int x|f'|^2/\|f\|^2=\beta/2$) in~\eqref{eq:Et_form} with $A_0(a^2t)\le m(m+1)+a^2t/(2m+3)$ and $1/(x+d)<1/x$ gives $E_{\beta^2}[f]/\|f\|^2<0$ at $\beta=\beta_-$, proving $t_*>\beta_-^2$. For the upper bound, put \leavevmode\phantomsection\label{nt:yuW0}$y_{\mathrm{u}}:=r-1=x+e$, $\Delta=y_{\mathrm{u}}^2-e^2$, $g_{\mathrm{u}}:=\beta_+-b_{\mathrm{u}}/y_{\mathrm{u}}$, where $b_{\mathrm{u}}(b_{\mathrm{u}}+1)=m(m+1)-6h$ and $\beta_+^2+(b_{\mathrm{u}}+1)\beta_+=h$. Completing the square $E_{\beta_+^2}[f]=\int\Delta|f'+g_{\mathrm{u}}f|^2+\int[V_{\beta_+^2}+(\Delta g_{\mathrm{u}})'-\Delta g_{\mathrm{u}}^2]|f|^2$ leaves potential remainder
+\[
+A_0(a^2\beta_+^2)-m(m+1)+\beta_+^2+\frac{8eh}{y_{\mathrm{u}}+e}+e^2\left(\beta_+^2-\frac{2b_{\mathrm{u}}\beta_+}{y_{\mathrm{u}}}+\frac{b_{\mathrm{u}}(b_{\mathrm{u}}-1)}{y_{\mathrm{u}}^2}\right) \ge \beta_+^2 > 0,
+\]
+since $8eh/(y_{\mathrm{u}}+e)\ge 4eh/y_{\mathrm{u}}$ absorbs both $2e^2 b_{\mathrm{u}}\beta_+/y_{\mathrm{u}}\le 2eh/y_{\mathrm{u}}$ and (when $0<b_{\mathrm{u}}<1$) $e^2 b_{\mathrm{u}}(1-b_{\mathrm{u}})/y_{\mathrm{u}}^2\le 2eh/y_{\mathrm{u}}$. Expanding both $\beta_-$ and $\beta_+$ in powers of $h$ gives the identical quadratic term $\beta=h/n_{\mathrm{q}}+\frac{4m+5}{D_{\mathrm{q}}n_{\mathrm{q}}^3}h^2+O_m(h^3)$; squaring proves~\eqref{eq:small_spin}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ceiling} and \cref{cor:dipole_cert}]
+At fixed $v=H_m+T$, subtracting the limiting form $\int_0^\infty\{x^2|f'|^2+[Tx^2+2(T-H_m)x+A_0(T)+T-6H_m]|f|^2\}\,dx$ from~\eqref{eq:Et_form} leaves a strictly positive potential surplus $\ge 2eT(x+1)+(H_m-h)(r^2+2r+4)-2H_m e>0$ (using $A_0'\le 1$, $H_m-h=2H_m e/(1+e)$). Completing the square with $b_{\mathrm{ex}}=c_{\mathrm{ex}}(T)-1$ shows the limiting infimum equals $F_m(T)$ (attained by cutoffs of $x^{b_{\mathrm{ex}}}e^{-\sqrt{T}x}$ when $c_{\mathrm{ex}}>1/2$ and $x^{-1/2}\psi((\log x)/N)$ when $c_{\mathrm{ex}}=1/2$). Since $F_m$ increases strictly from $-\infty$ to $+\infty$, it has a unique zero $T_m>0$, giving $h+t_*<H_m+T_m$ and $\lim_{a\uparrow 1}(h+t_*)=H_m+T_m$. Moreover, at fixed $t>0$, differentiating~\eqref{eq:Et_form} with respect to $e$ yields $\partial_e V_t\ge 2t+2h>0$ and $\partial_e\Delta=2x>0$, so $L(t)$ increases strictly with $e$ and $t_*(a)$ increases strictly with $a$.
+
+For \cref{cor:dipole_cert} ($m=1$, $0<T<0.03$), set $a_0:=2+T/5$, $g_{\mathrm{a}}:=(u^2-1/5)E_1$, $W_0:=T^2\|g_{\mathrm{a}}\|^2=8T^2/175$. On the even orthogonal complement of $E_1$, the angular form is $\ge 12\|f\|^2$, yielding the exact Schur bracket
+\[
+a_0 - \frac{W_0}{10-T/5} \le A_0(T) \le a_0 - \frac{W_0}{10+T}.
+\]
+Evaluating $T=s^2-1/4$ at $s=0.525508789$ and $s=0.525508791$ with rational square-root integers $j=161738948049$ and $161738954548$ ($j\cdot 10^{-12}<\sqrt{T}<(j+1)\cdot 10^{-12}$) certifies $F_1<-5\times 10^{-8}$ at the lower endpoint and $F_1>+5\times 10^{-8}$ at the upper endpoint (verified in exact \texttt{Fraction} arithmetic and refined to $200+$ digits via $45$-pass Schur elimination in \texttt{code/\allowbreak certify\_\allowbreak superradiance.py}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_multimode_and_uniqueness.pdf}
+\caption{\textbf{(a)} Global crossing-count staircase $N(\mu^2)$ (\cref{thm:global_count}) at $a=0.95$, resolving three simultaneous clouds ($0.36924,0.36505,0.36365$) and three simultaneous growing modes at $M\mu=0.3633$, compared with the guaranteed single-mode band $[S_\mu,L_\mu]$ (\cref{cor:fixed_spin_uniq}). \textbf{(b)} Single-frequency share $(L_\mu-S_\mu)/(L_\mu-M\Omega_H)$ across spins ($54.4\%\text{--}55.6\%$ across all $49$ positive-spin catalog rows).}
+\label{fig:multimode}
+\end{figure}
+
+\section{Near-extremal dipole growth and three-variable expansion}\label{sec:threevar}
+
+\begin{proof}[Proof of \cref{thm:near_ext} and \cref{cor:frac_log}]
+\emph{Step~1 (Inner equation sign and exact flux).} For~\eqref{eq:inner_ode}, real $\zeta$ gives conserved flux $-2\zeta$ (forcing $\alpha(\zeta)\neq 0$ for $\zeta\neq 0$; at $\zeta=0$ positivity of the potential forces $f_{\mathrm{in}}$ positive and increasing, so $\alpha(0)>0$). Writing $f=f_{\mathrm{in}}/\alpha$, $g_{\mathrm{in}}:=y^b$, $J_{\mathrm{in}}(y):=y(y+1)f'g_{\mathrm{in}}-y^2 g_{\mathrm{in}}'f$, and $H_0(y):=(b^2+1-4\zeta)y^{\nu-1}$ yields $\lim_{L\to\infty}[J_{\mathrm{in}}(L)-\int_0^L H_0\,dy]=G_1(\zeta)$ and exact real flux $\ImP G_1(\zeta)=-2\zeta/|\alpha(\zeta)|^2$. At $\zeta=0$, expanding $\int_0^L y(y+1)f^2|(g_{\mathrm{in}}/f)'|^2\,dy\ge 0$ and passing to $L\to\infty$ gives $G_1(0)\le -\int_0^\infty y^{\nu-1}/(1+y)\,dy<0$.
+
+\emph{Step~2 (Uniform matching and relative error).} Put $v=v_0+d\eta$, $\omega=k+d\zeta$, $Q_0:=b(b+1)-2\beta(b+1)x+\beta^2 x^2$, and $P_*(x):=\eta[(1+x)^2+j_{\mathrm{a}}]-(\zeta-1/4)[x^2+4x+7+j_{\mathrm{a}}+4/x]+\frac{1}{2}Q_0'(x)$. Splitting the exact potential~\eqref{eq:sep_sys} gives $Q_d-Q_0=P_\zeta(x/d)+d D_d(x)$ on $d\le x\le 1$ with $D_d=D_0+O(d/x)$ and $D_0=P_*-(1-4\zeta)/x$. Normalizing ingoing and decaying solutions to $R_0(1)$ at $x=1$ (denoting their union $Y_{\mathrm{m}}$) and comparing $Y_{\mathrm{m}}$ to $Z_{\mathrm{m}}:=e^{-\beta x}d^b f(x/d)$ via $(\Delta Z_{\mathrm{m}}^2(Y_*/Z_{\mathrm{m}})')'=-Y_*[(\Delta Z_{\mathrm{m}}')'-Q_d Z_{\mathrm{m}}]$ proves $|Y_{\mathrm{m}}-Z_{\mathrm{m}}|+x|Y_{\mathrm{m}}'-Z_{\mathrm{m}}'|\le C x^b d(1+|\log x|)$ on $[d,1]$ and $|Y_{\mathrm{m}}-R_0|=O(d e^{-cx})$ on $x\ge 1$. Integrating $K_{\mathrm{m}}':=(\Delta Y_{\mathrm{m}}'R_0-x^2 R_0' Y_{\mathrm{m}})'$ yields the holomorphic mismatch
+\begin{equation}\label{eq:mismatch}
+\cM_d(\eta,\zeta) := \frac{\Delta(1)R_0(1)}{d}\bigl[Y_{\mathrm{m}}'(1-)-Y_{\mathrm{m}}'(1+)\bigr] = U_0\eta - B_0(\zeta-1/4) + d^\nu G_1(\zeta) + O(d),
+\end{equation}
+uniformly on compact complex neighborhoods. Setting $\zeta=0$ isolates the unique real simple top cloud~\eqref{eq:vc_asymp} (positive by comparison with $R_0$, hence top cloud). Substituting $\eta=\eta_c-s$ isolates the simple growing root $\zeta(s)$ on $[0,S]$ with $\zeta(0)=0$; because $2\nu>1$ (\cref{cor:dipole_cert}) and the $O_S(d)$ holomorphic remainder vanishes at $s=0$, Schwarz/circle integration sharpens it to $O_S(ds)$, giving~\eqref{eq:w_unif} and~\eqref{eq:growth_unif}.
+
+\emph{Step~3 (Real flux second order and logarithm).} For real $(\eta,z)$, the exact ingoing flux yields $\ImP\cM_d(\eta,z)=d^\nu I_{\mathrm{g}}(z)|R_0(1)/Y_*(1)|^2$. Writing the root as $z+i t_{\mathrm{i}}$ and taking the imaginary part of the Taylor expansion of~\eqref{eq:mismatch} about $z$, dividing by $s d^\nu$ resolves the $d^\nu(D_{\mathrm{g}}I_{\mathrm{g}})'/(s B_0^2)$ term in~\eqref{eq:frac_log}. Refining the ratio equation $(\Delta Z_{\mathrm{m}}^2 u')'=-d x^\nu[K_0+O(x+(d/x)^\nu+d|\log d|)]$ from $L_0 d$ to $1$ gives $Y_*(1)/R_0(1)=1-\frac{K_0}{1+\nu}d\log(1/d)+O(d)$, whose inverse squared modulus in the real flux produces the exact logarithmic coefficient $2K_0(\eta_0,z_0)/(1+\nu)$ in~\eqref{eq:frac_log}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:threevar}]
+Introduce independent variables $X_{\mathrm{f}}:=x$, $t_{\mathrm{f}}:=d/x$ ($d=X_{\mathrm{f}}t_{\mathrm{f}}$, $D_x:=X_{\mathrm{f}}\partial_{X_{\mathrm{f}}}-t_{\mathrm{f}}\partial_{t_{\mathrm{f}}}$). Writing~\eqref{eq:sep_sys} as the $2\times 2$ first-order system $D_x V=(\Lambda_{\mathrm{f}}+E_{\mathrm{f}}(X_{\mathrm{f}},t_{\mathrm{f}}))V$ in the eigenbasis of $\Lambda_{\mathrm{f}}=\operatorname{diag}(b,-1-b)$, the off-diagonal small divisors $i-j-u_k+u_l$ stay bounded away from zero ($\ge 0.22$) because $\nu\in(0.76,0.78)$. Fixed-point iteration on the weighted Taylor bidisk $|X_{\mathrm{f}}|,|t_{\mathrm{f}}|\le r_0=10^{-11}$ constructs holomorphic columns $V_\pm=x^{u_\pm+\lambda_\pm(d)}P_\pm(X_{\mathrm{f}},t_{\mathrm{f}})$ with $\lambda_\pm(0)=0$ and $\lambda_++\lambda_-=0$ (from the Wronskian determinant identity $D_x\log\det(P_+,P_-)=-1/(1+t_{\mathrm{f}})+1-\lambda_+-\lambda_-$).
+
+Normalizing $P_{+,1}(0,0)=1$ and the decaying exterior solution $D_e$ by $D_e(1)=R_0(1)$ (so both $V_{+,1}\to R_0$ and $D_e\to R_0$ as $d\to 0$), matching the unit ingoing column at $y_*=10^{12}$ ($a_+,a_-$) and $D_e$ at $x_*=10^{-12}$ ($W_\pm=\Delta(V_{\pm,1}'D_e-V_{\pm,1}D_e')$) yields the exact analytic connection equation
+\begin{equation}\label{eq:exact_conn}
+H_{\mathrm{f}}(d,\eta,z) + q_{\mathrm{f}}\exp\bigl(-L_{\mathrm{f}}J_{\mathrm{f}}(d,\eta,z)\bigr)G_{\mathrm{f}}(d,\eta,z) = 0,
+\end{equation}
+where $H_{\mathrm{f}}:=W_+/d$, $G_{\mathrm{f}}:=(a_-/a_+)W_-$, and $J_{\mathrm{f}}:=(\lambda_+-\lambda_-)/d=-2K_0/(1+\nu)+O(d)$. As derived explicitly in \cref{app:derivations}, uniform polydisk bounds isolate unique holomorphic cloud and mode roots $\hat\eta(q_{\mathrm{f}},L_{\mathrm{f}},d)$ and $Z_{\mathrm{f}}(s;q_{\mathrm{f}},L_{\mathrm{f}},d)$ with $Z_{\mathrm{f}}(0)\equiv 0$ and $\ImP Z_{\mathrm{f}}|_{q_{\mathrm{f}}=0}\equiv 0$. Dividing the reflected imaginary part by $s q_{\mathrm{f}} P_{\mathrm{lead}}(s)$ gives the convergent three-variable expansion~\eqref{eq:threevar}. Expanding~\eqref{eq:exact_conn} to first order in $d$, second order in $q_{\mathrm{f}}$, and mixed order $q_{\mathrm{f}}L_{\mathrm{f}}$ (putting $h_1:=\partial_d H_{\mathrm{f}}|_0$, $g_1:=\partial_d G_{\mathrm{f}}|_0$, $Z_d:=(h_1(\eta_0,z_0)-h_1(\eta_*,0))/B_0$, $A_{\mathrm{g}}:=G_1(z_0)-G_1(0)$, $K_{\mathrm{log}}:=2K_0/(1+\nu)$) yields
+\begin{align*}
+C_3 &= \frac{\ImP g_1(\eta_0,z_0)+I_{\mathrm{g}}'(z_0)Z_d}{I_{\mathrm{g}}(z_0)} + \frac{\partial_z h_1(\eta_0,z_0)}{B_0}, \qquad
+C_4 = \frac{\ImP\bigl[G_1'^2 A_{\mathrm{g}}+\tfrac{1}{2}G_1''A_{\mathrm{g}}^2\bigr]}{B_0^2 I_{\mathrm{g}}(z_0)},\\
+C_5 &= \frac{\ImP\bigl[(K_{\mathrm{log},z}G_1+K_{\mathrm{log}}G_1')A_{\mathrm{g}}+G_1'(K_{\mathrm{log}}G_1-K_{\mathrm{log},c}G_1(0))-K_{\mathrm{log},\eta}G_1 G_1(0)/l_{\mathrm{s}}\bigr]}{B_0 I_{\mathrm{g}}(z_0)},
+\end{align*}
+with continuous limits at $s=0$, and the stated $O(d^2)$ cloud shift.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_near_extremal_growth.pdf}
+\caption{\textbf{(a)} Near-extremal dipole scaled growth rate $\ImP\omega/[(v_c-v)d^\nu]$ (\cref{thm:near_ext}): universal limiting curve $2l_{\mathrm{s}}/[B_0|\alpha(-l_{\mathrm{s}}s)|^2]$ versus exact radial shooting at $d=2\times 10^{-6}$ and $d_-=1.312\times 10^{-4}$. \textbf{(b)} Decade convergence ($d=10^{-2},\dots,10^{-10}$) of unit-detuning shortfall $|E(d,1)|$ and fractional cloud residual toward $|C_2(1)|d\log(1/d)$ (\cref{cor:frac_log}).}
+\label{fig:near_ext}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_threevar_expansion_and_cygx1.pdf}
+\caption{\textbf{(a)} Leading three-variable expansion coefficients $C_1(s)>0$ and $C_2(s)<0$ across $s\in[0,1]$ (\cref{thm:threevar}). \textbf{(b)} Failure of asymptotic extrapolation outside the convergence radius at the 2021 Cyg X-1 boundary ($d\simeq 0.110$, $s\simeq 0.153$): partial sums of~\eqref{eq:threevar} reverse sign ($-1.28\times$) despite exact positive growth.}
+\label{fig:threevar}
+\end{figure}
+
+\section{Uniform $<0.9\%$ bound, single-mode uniqueness, and $1\%$ crossing}\label{sec:validated}
+
+\begin{proof}[Proof of \cref{thm:thm10_local}]
+Work on the convex complex neighborhood \leavevmode\phantomsection\label{nt:D35}$\dist(z,[-0.79,0])\le 0.002$, $|\eta-(z-1/4)/l_{\mathrm{s}}|\le 0.04$ with $0<d\le D_{\max}:=2\times 10^{-6}$. By~\eqref{eq:ang_gersh} on $|A-2|=2$, the angular branch obeys $|A'|<1.1$, $|A''|<1.2$. Setting $t_{\mathrm{c}}:=y/(1+y)$, $\rho_{\mathrm{h}}:=-2ip_{\mathrm{h}}z$, and factoring the unit ingoing solution as $t_{\mathrm{c}}^{\rho_{\mathrm{h}}}(1-t_{\mathrm{c}})^{-b}F_d(t_{\mathrm{c}})$ ($F_d=\sum c_n t_{\mathrm{c}}^n$, $c_0=1$, $L_d:=(\rho_{\mathrm{h}}+2b+t_{\mathrm{c}}F_d'/F_d)/3$ at $y=2,t_{\mathrm{c}}=2/3$), the zero-gap multiplier $m_n^0=(n-b-i)(n-b+i-4iz)/[(n+1)(n+1-4iz)]$ satisfies $|m_n^0|\le 1$ ($n\ge 1$) and $|\partial_z c_n^0|\le 20n$. Covering $[-0.79,0]$ by $396$ circular complex disks of radius $0.004$ centered at $(-790+2k)/1000$ ($0\le k\le 395$), degree-$90$ circular disk summation plus tail $10^{-9}$ in \texttt{code/\allowbreak certify\_\allowbreak superradiance.py} (\texttt{data/\allowbreak local\_\allowbreak disks.csv}, \cref{fig:thm10}(a)) certifies across all $396$ disks:
+\begin{equation}\label{eq:disks_36}
+\begin{aligned}
+|F_0| &\ge 1.5648 > 1.56, & \ReP L_0 &\ge 0.4664 > 0.46, & |L_0-b| &\le 0.3002 < 0.31,\\
+|t_{\mathrm{c}}F_0'/F_0| &\le 1.8201 < 1.83, & |\partial_z L_0| &\le 0.8647 < 0.88, & |\ReP(\partial_z F_0/F_0)| &\le 2.3840 < 2.4.
+\end{aligned}
+\end{equation}
+Comparing $c_n$ to $c_n^0$ (explicitly derived in \cref{app:thm10_step}) gives $|F_d-F_0|<224d$, $|L_d-L_0|<360d$, and $|\partial_z L_d|<1.7,|\partial_\eta L_d|<0.02$.
+
+Propagating the Riccati equation for $H_{\mathrm{r}}:=y f_{\mathrm{in}}'/f_{\mathrm{in}}-b$ on $y\ge 2$ (\cref{app:thm10_step}) gives $\ReP H_{\mathrm{r}}>0$, $|H_{\mathrm{r}}|\le 6/(1+y)$, $|H_{\mathrm{r},z}|\le 5.5/(1+y)$, and $|(\log|\alpha|)'|<4.7$. Matching the unit ingoing solution $Y_i$ and exterior decaying solution $Y_e$ at $x=6$ (normalizing both to $R_0(6)$ and defining $\widetilde{M}_d:=[\Delta(6)R_0(6)/(N_0 d)][Y'(6-)-Y'(6+)]$) gives the transport bound $|\log|d^b Y_i(6)/(\alpha R_0(6))||<0.00254$ and directional sensitivity bounds $|\widetilde{M}_{d,\eta}-U_0/N_0|<0.036$, $|\widetilde{M}_{d,z}+B_0/N_0|<0.050$, and $|\widetilde{M}_{d,\eta}+l_{\mathrm{s}}\widetilde{M}_{d,z}|<0.018$ (retaining cancellation in the third direction; all constants derived in \cref{app:thm10_step}). This isolates the unique simple top cloud $|\eta_c-\eta_*|<0.01$ and, along $\eta=\eta_c-s$, a unique simple root $z_R+iz_I$ inside $|z+l_{\mathrm{s}}s|<0.00026 s$. Inserting the exact real flux $\ImP \widetilde{M}_d(\eta,z_R)=-2p_{\mathrm{h}}z_R d^\nu |\alpha(z_R)R_0(6)/(d^b Y_i(6))|^2/(N_0|\alpha(z_R)|^2)$ bounds $|\log(1+E)|<0.0086$, hence $|E|<e^{0.0086}-1<0.009$, proving~\eqref{eq:local_1pct}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:uniqueness} and \cref{cor:fixed_spin_uniq}]
+Both sides of~\eqref{eq:T2_eq} are strictly monotone and cross uniquely at $u=T^{(2)}\in(0.0102,0.0103)$. Put $\lambda_2:=\sqrt{u}$, $B_2:=(1/4-u)/\lambda_2-2\in(0,0.4)$, and $\phi_2(x):=x^{B_2}e^{-\lambda_2 x}(B_2+1-\lambda_2 x)$, which solves the zero-energy extremal radial equation with a single simple zero at $x_0=(B_2+1)/\lambda_2\simeq 13.5885$. On smooth tests vanishing at $x_0$, integrating $x^2\phi_2^2|(f/\phi_2)'|^2$ on $(0,x_0)$ and $(x_0,\infty)$ shows the limiting form is nonnegative, so strict subextremal monotonicity (\cref{thm:ceiling}) makes $E_t$ strictly positive on this codimension-one subspace for every $v\ge 1/4+T^{(2)}$ (and higher angular eigenvalues $A\ge 6$ have positive limiting infimum). Two lowest-angular clouds at distinct masses $v_1<v_2$ would yield a nonzero linear combination vanishing at $x_0$ with nonpositive $E_{v_1-h}$ energy, impossible; thus~\eqref{eq:global_count} gives $N(v)\le 1$. Conversely, restricting $\phi_2$ to $(0,x_0)$ and $(x_0,\infty)$ gives two disjoint negative-energy tests for any $v'<1/4+T^{(2)}$ at small $d$, forcing at least two interior zeros of the real horizon solution and hence at least two clouds above $v'$. Testing $R_0$ at $v=v_0$ shows $v_c>v_0-d$, so $v_c-d>1/4+T^{(2)}$ for $0<d\le 0.005$.
+
+For \cref{cor:fixed_spin_uniq}, at $t=\beta_{\mathrm{s}}^2$, $E_t$ dominates the comparison form with $x^2|f'|^2+[tx^2+2(t-h)x+2-(6+2e)h]|f|^2$ by $\ge tp_{\mathrm{h}}^2$; applying the same one-node test with $B_2=C_{\mathrm{s}}-2$ rules out two clouds above $S_\mu$, while \cref{thm:windows} guarantees at least one cloud above $L_\mu$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thm12_crossing}]
+Define the unnormalized matching determinant \leavevmode\phantomsection\label{nt:Dmatch}$\cD(d,\eta,z):=(xY'-xY D_e'/D_e)|_{x=6}$ where $Y$ has unit ingoing power $y^{-2ip_{\mathrm{h}}z}$ and $D_e$ is the decaying exterior branch. Across the complex polydisk of radius $0.01$ around the affine trial centers $(\hat e(\tau),0)$ and $(\hat e(\tau)-1,\hat z(\tau))$ ($\tau=(d-d_-)/\delta_d$, $|\tau|\le 10^{17}$, and at the outside gaps $0.00013,0.000133$), \cref{app:thm12_boxes} derives the outer Riccati truncation bound $|6\,\Delta(D_e'/D_e)|<10^{-62}$ at $x=600$, the polydisk bound $|\cD|<10^{23}$, the all-$n$ inductive horizon majorant $|c_n|<10^{12}4^n$ (yielding omitted Frobenius tail $<10^{-175}$), and the Gronwall--Cauchy ordinary step tail $<10^{-155}$.
+
+In \texttt{code/\allowbreak certify\_\allowbreak superradiance.py}, $768$-bit \texttt{python-flint} ARB ball arithmetic performs (with all monotone majorants and tail formulas asserted dynamically at runtime): (i) $41$-pass Schur angular elimination from $\ell=81$ with unit tail box (raising on $|z_{\mathrm{a}}|\ge 0.05$); (ii) horizon Frobenius summation to degree $320$ at $y=1/16$ (verifying $|c_n|<10^{12}4^n$ for $1\le n\le 32$ and the decreasing induction ratio $<1$ at $n=33$, tail $<10^{-175}$); (iii) ordinary Taylor propagation at ratios $9/8$ outward and $7/8$ inward (degree $300$, step tail $<10^{-155}$); and (iv) ODE evaluation of $P_1:=2l_{\mathrm{s}}/(B_0|\alpha(-l_{\mathrm{s}})|^2)\in(1.805484050676232950019\times 10^{-4},\,1.805484050676232950020\times 10^{-4})$ and $a_L'(1)=\partial_s\log|\alpha(-l_{\mathrm{s}}s)|_{s=1}$ (centered step $10^{-7}$, analytic error $<10^{-6}$). Evaluating $\cD$ at the five interpolation nodes $\tau\in\{0,1/4,1/2,3/4,1\}$ and both outside gaps certifies $|\cD|<10^{-47}$, while centered secants of step $10^{-24}$ at $\tau\in\{0,1/2,1\}$ certify $|\cD_\eta|>1$ at the cloud, $|\cD_z|>1$ and $|\cD_\eta|<2$ at the mode, and variation $<10^{-16}$ across the bracket. Degree-$4$ and degree-$2$ Lagrange interpolation on $|\tau|\le 1.05$ isolates unique holomorphic roots $|\eta_c-\hat e|<10^{-44}$ and $|z-\hat z|<10^{-42}$ across $[d_-,d_+]$ (identified with the unique top branch by \cref{thm:uniqueness}), yielding the certified enclosures in \cref{tab:thm12} and the derivative bounds~\eqref{eq:thm12_derivs} (\cref{fig:thm12}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_thm10_396_disks.pdf}
+\caption{\textbf{(a)} Rigorous $396$-disk circular complex ball bounds across $z_c\in[-0.79,0]$ (\cref{thm:thm10_local}, \texttt{data/\allowbreak local\_\allowbreak disks.csv}). \textbf{(b)} Exact relative discrepancy $|E(2\times 10^{-6},s)|$ across $s\in[0,1]$ (max $0.0210\%$) versus the certified uniform $0.9\%$ bound.}
+\label{fig:thm10}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_thm12_one_percent_crossing.pdf}
+\caption{\textbf{(a)} Certified $768$-bit ARB one-percent crossing inside $[d_-,d_+]$ (width $10^{-25}$, \cref{thm:thm12_crossing}): linear slope envelope from $-69<\partial_d E<-68$ connecting the two validated endpoint balls. \textbf{(b)} Signed relative shortfall $E(d_-,s)$ across $s\in[0,1]$, decreasing monotonically to $s=1$ with certified slope $\partial_s E(d,1)\in(-0.007,-0.006)$.}
+\label{fig:thm12}
+\end{figure}
+
+\section{Numerical verification and astrophysical catalogs}\label{sec:obs}
+
+All certifications and verification tables are reproduced in \texttt{python-flint} by \texttt{code/\allowbreak certify\_\allowbreak super\allowbreak radiance.py} (outputs in \texttt{code/\allowbreak certification\_\allowbreak summary.json}, \texttt{data/\allowbreak local\_\allowbreak disks.csv}, \texttt{data/\allowbreak targets.csv}, \texttt{data/\allowbreak certified.csv}) and all eight figures by \texttt{code/\allowbreak plot\_\allowbreak figures.py}.
+
+\begin{table}[t]
+\centering
+\caption{Verification summary: (top) computed Leaver/Dolan continued-fraction dipole clouds and growing modes inside \cref{thm:windows} windows; (bottom) $768$-bit ARB enclosures of $E(d,1)+0.01$ for \cref{thm:thm12_crossing}.}
+\label{tab:thm12}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Spin $a$ & $L_\mu$ & Cloud $M\mu$ & $U_\mu$ & Test $M\mu$ & $M\ImP\omega$ \\
+\midrule
+$0.700$ & $0.20531047$ & $0.205314193109$ & $0.20531649$ & $0.20474708$ & $2.65225\times 10^{-11}$ \\
+$0.950$ & $0.36903607$ & $0.369241243186$ & $0.36935472$ & $0.36550490$ & $1.66462\times 10^{-8}$ \\
+$0.999$ & $0.49687181$ & $0.498901880669$ & $0.49948873$ & $0.48749742$ & $1.21180\times 10^{-7}$ \\
+\midrule
+\multicolumn{2}{@{}l}{Gap $d$ (\cref{thm:thm12_crossing})} & \multicolumn{2}{r}{Certified lower $E(d,1)+0.01$} & \multicolumn{2}{r@{}}{Certified upper $E(d,1)+0.01$} \\
+\midrule
+\multicolumn{2}{@{}l}{$0.00013$} & \multicolumn{2}{r}{$+8.342\times 10^{-5}$} & \multicolumn{2}{r@{}}{$+8.344\times 10^{-5}$} \\
+\multicolumn{2}{@{}l}{$d_-=0.0001312180834430712739301$} & \multicolumn{2}{r}{$+2.67\times 10^{-24}$} & \multicolumn{2}{r@{}}{$+2.69\times 10^{-24}$} \\
+\multicolumn{2}{@{}l}{$d_+=0.0001312180834430712739302$} & \multicolumn{2}{r}{$-4.18\times 10^{-24}$} & \multicolumn{2}{r@{}}{$-4.16\times 10^{-24}$} \\
+\multicolumn{2}{@{}l}{$0.000133$} & \multicolumn{2}{r}{$-1.219\times 10^{-4}$} & \multicolumn{2}{r@{}}{$-1.218\times 10^{-4}$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Primary catalog confrontation: GWTC-3, X-ray binaries, and Cyg X-1}\label{sec:catalogs}
+Using the NIST CODATA reduced Planck constant $\hbar=6.582119569\times 10^{-16}\,\mathrm{eV\,s}$ and TEMPO2/\allowbreak LALPulsar solar mass time $T_\odot=4.925490947\times 10^{-6}\,\mathrm{s}$, a black hole of mass $M_s$ (in $M_\odot$) converts dimensionless mass $M\mu$ to scalar rest energy in $\mathrm{peV}$ ($10^{-12}\,\mathrm{eV}$) via \leavevmode\phantomsection\label{nt:EbC}$E_b:=\cC_{\mathrm{peV}}(M\mu)/M_s$, where $\cC_{\mathrm{peV}}:=10^{12}\hbar/T_\odot$ ($\simeq 133.633774\,\mathrm{peV}\,M_\odot$). We parse all primary tables directly from the published arXiv PDFs (\texttt{data/\allowbreak primary\_\allowbreak catalogs.json}):
+\begin{enumerate}
+\item \emph{GWTC-3 confident remnants~\cite[Table~IV]{GWTC3}.} All $35$ confident O3b events ($p_{\mathrm{astro}}>0.5$; excluding subthreshold GW200105\_162426), separating the $30$ unambiguous binary black holes from $3$ potential neutron-star binaries and $2$ prior-sensitive events. Central $m=1$ ceilings $E_U$ span $0.199\text{--}1.604\,\mathrm{peV}$, with maximum high-spin/low-mass box ceiling $1.990\,\mathrm{peV}$ (\cref{fig:catalogs}(a)); e.g., GW200129\_065458 ($60.2\,M_\odot, a=0.73$) has guaranteed growth $(0.481297,0.484313]\,\mathrm{peV}$, single-mode band $[0.482644,0.484313]\,\mathrm{peV}$, and ceiling $0.484333\,\mathrm{peV}$.
+\item \emph{Continuum-fitting X-ray binaries~\cite[Table~1]{MNS13}.} Among the $6$ systems with two-sided spins and measured masses, central ceilings span $0.610\text{--}4.355\,\mathrm{peV}$ and box ceilings stay below $5.810\,\mathrm{peV}$ (e.g., LMC X-1 at $10.9\,M_\odot, a=0.92$: growth $(4.052,4.116]\,\mathrm{peV}$, single-mode $[4.080,4.116]\,\mathrm{peV}$, ceiling $4.118\,\mathrm{peV}$). Across all $44$ GWTC-3 and continuum-fit rows with mass uncertainties, no single energy lies inside the guaranteed superradiant window across an entire marginal error box.
+\item \emph{Model dependence in Cyg X-1 and conditional timescale test (\cref{tab:cygx1}, \cref{fig:cygx1}).} At the revised mass $21.2\pm 2.2\,M_\odot$, the aligned thin-disk lower limit $a>0.9985$~\cite{Zha21} places the $3\,\mathrm{peV}$ diagnostic inside the guaranteed growth interval $(2.98365,3.09750]\,\mathrm{peV}$, whereas all four spectral fits of~\cite[Table~3]{Zdz24} exclude the entire $m=1$ growing sector at $3\,\mathrm{peV}$ centrally (and across the boxes of Models 1, 2, and 4). Moreover, at the 2021 boundary ($d\simeq 0.1095$), the leading asymptotic~\eqref{eq:growth_unif} overshoots exact ODE shooting by $4.05\times$, and partial sums of~\eqref{eq:threevar} flip to negative values ($-1.28\times$, \cref{fig:threevar}(b)). For historical Cyg X-1 ($14.8\,M_\odot$, $a=0.95$, age $\ge 4.8\,\mathrm{Myr}$~\cite[\S6.3]{MNS13}), conditional 90-$e$-fold times $\tau_{90}:=90 T_\odot M_s/(365.25\cdot 86400\,\ImP\omega)$ fall below $4.8\,\mathrm{Myr}$ between $0.226\,\mathrm{peV}$ ($3.66\,\mathrm{Myr}$) and the $3.335\,\mathrm{peV}$ ceiling (\cref{fig:cygx1}(b)), illustrating why linear instability does not imply model-independent particle exclusion.
+\item \emph{Resolution versus the near-extremal regime (\cref{fig:catalogs}(b)).} Across all $49$ positive-spin rows, the guaranteed single-mode window $[S_\mu,L_\mu]$ occupies $54.4\%\text{--}55.6\%$ of the sufficient growth band, yet upper mass errors shift the upper edge by $>4.69$ band widths on all $48$ rows with mass errors. The smallest central/boundary horizon gap is $54752\times (2\times 10^{-6})$ and $834.5\times d_+$ (at the 2021 Cyg X-1 lower limit), and upper mass errors shift the cloud energy by $>10054\times$ the \cref{thm:thm10_local} width and $>153\times$ the \cref{thm:thm12_crossing} width across all $48$ positive-spin rows with mass uncertainties.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Model dependence of the $m=1$ dipole superradiance window for Cyg X-1 at $M=21.2\pm 2.2\,M_\odot$ across~\cite{Zha21} and the four spectral models of~\cite[Table~3]{Zdz24}.}
+\label{tab:cygx1}
+{\scriptsize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Cyg X-1 model & Quoted spin $a_*$ & Sync $E_k$ ($\mathrm{peV}$) & Growth $E_L$ ($\mathrm{peV}$) & Central $E_U$ ($\mathrm{peV}$) & Box $E_U$ ($\mathrm{peV}$) \\
+\midrule
+2021 limit~\cite{Zha21} & $>0.9985$ ($3\sigma$) & $2.98365$ & $3.09750$ & $3.11267$ & $3.69609^\dagger$ \\
+2024 Model 1~\cite{Zdz24} & $0.87^{+0.04}_{-0.03}$ & $1.83652$ & $1.85835$ & $1.85879$ & $2.29680$ \\
+2024 Model 2~\cite{Zdz24} & $0.90^{+0.02}_{-0.01}$ & $1.97548$ & $2.00313$ & $2.00386$ & $2.36227$ \\
+2024 Model 3~\cite{Zdz24} & $0.986^{+0.002}_{-0.001}$ & $2.66349$ & $2.73914$ & $2.74536$ & $3.10551$ \\
+2024 Model 4~\cite{Zdz24} & $0.00^{+0.07}$ & $0.00000$ & $0.00000$ & $0.00000$ & $0.12324$ \\
+\bottomrule
+\multicolumn{6}{@{}l}{\tiny $^\dagger$Using sharp \cref{thm:ceiling} extremal limit $M\mu_{\sup}=0.52550879$ at $M_{\min}=19.0\,M_\odot$ ($3.69982\,\mathrm{peV}$ using $U_\mu(1)$).}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_catalog_gwtc3_mns.pdf}
+\caption{\textbf{(a)} Dipole $m=1$ ceilings $E_U$ (dots) and conservative box ceilings (bars) for all $30$ selected GWTC-3 BBHs~\cite{GWTC3} and $6$ two-sided continuum-fit X-ray binaries~\cite{MNS13}. \textbf{(b)} Horizon-gap ratio $d/d_+$ versus upper mass shift divided by the \cref{thm:thm12_crossing} detuning width across all $48$ positive-spin catalog rows with mass errors.}
+\label{fig:catalogs}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_cygx1_model_dependence.pdf}
+\caption{\textbf{(a)} Model dependence of Cyg X-1 $m=1$ growth windows and ceilings across the 2021 limit~\cite{Zha21} and 2024 Models 1--4~\cite{Zdz24} relative to the $3\,\mathrm{peV}$ diagnostic (\cref{tab:cygx1}). \textbf{(b)} Conditional 90-$e$-fold timescale $\tau_{90}(E_b)$ for historical Cyg X-1 ($14.8\,M_\odot, a=0.95$) versus the $4.8\,\mathrm{Myr}$ lower age benchmark.}
+\label{fig:cygx1}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Global monotonicity and first one-percent crossing from zero gap.} Extending \cref{thm:thm10_local,thm:thm12_crossing} across the intermediate gap range $2\times 10^{-6}\le d\le 1.33\times 10^{-4}$ and all $s\in[0,1]$ to prove global monotonicity $\partial_s E<0$, $\partial_d E<0$ and certify $d_\times$ as the first uniform one-percent crossing from $d=0$ remains open for compact analytic certificates.
+\item \emph{Higher azimuthal modes and spin-one/spin-two massive fields.} Extending the uniform near-extremal dipole expansion (\cref{thm:near_ext,thm:threevar}) and one-node uniqueness threshold (\cref{thm:uniqueness}) to $m\ge 2$ (where the limiting exponent $\nu$ shifts) and to massive Proca ($s=\pm 1$) or spin-two fields remains open.
+\item \emph{Time-domain scattering and nonlinear saturation.} Relating exact separated mode counts (\cref{thm:global_count}) to sharp time-domain growth envelopes for general Cauchy data and nonlinear cloud backreaction remains open.
+\end{enumerate}
+
+\appendix
+\section{Explicit polydisk, positive-gap, and error-box derivations}\label{app:derivations}
+
+This appendix supplies the complete analytic derivations for the polydisk bounds in \cref{thm:threevar}, the positive-gap continuation in \cref{thm:thm10_local}, and the four rigorous error boxes and all-$n$ Frobenius induction used in \cref{thm:thm12_crossing}.
+
+\subsection{Polydisk isolation for \cref{thm:threevar}}\label{app:thm17_poly}
+For $|d|\le 10^{-26}$ and complex $(\eta,z)$ within distance $0.01$ of $[-1.5,0]\times[-1,1]$, the exterior potential satisfies $|Q_d/\Delta|\le 100$ for $x\ge 1$. Writing the logarithmic derivative perturbation $h_e=D_e'/D_e-(b/x-\beta)$, the Volterra operator $h_e(x)=-\int_x^\infty(u/x)^{2+\nu}e^{-2\beta(u-x)}[F_{\mathrm{ext}}-(-d/\Delta)(b/u-\beta+h_e)-h_e^2]\,du$ has kernel integral $<2000$ (since $\beta>0.16$) and $|F_{\mathrm{ext}}|+|d/\Delta|\le 10^7|d|$, mapping $|h_e|\le 10^{-5}$ into itself with Lipschitz constant $<0.05$. Propagating from $x=1$ down to $x_*=10^{-12}$, the log-radius Euler system for $(R,xR')$ has $|x/(x+d)|\le 1.001$ and $|x^2 Q_d/\Delta|<98$ on $[x_*,1]$ (since $|d/x|\le 10^{-14}$), giving maximum absolute row sum $<100$ in $\log x$ and multiplying the exterior column norm by at most $\exp(100\log 10^{12})$. On the inner side, the Euler coefficients $y/(1+y)$ and $-yC/(1+y)+[\omega y(dy+2p_{\mathrm{h}})+2p_{\mathrm{h}}z]^2/(1+y)^2$ have modulus $<200$ on $|y|\le 1/2$, while $|\rho_{\mathrm{h}}|<3$ and $|n+2\rho_{\mathrm{h}}|\ge n/2$, giving $|c_n|\le 10^{6n}$ and column norm $<10^{24}$ at $y=10^{-7}$; continuing to $y_*=10^{12}$ costs at most $\exp(100\log 10^{19})$. Combining these factors yields a finite constant $M_0>1$ (e.g.\ $M_0=10^{10000}$) such that $|W_\pm|,|a_\pm|<M_0$ holomorphically on the stated disks. On real $-1\le z\le 1$, positivity at $z=0$ and flux conservation $2|z|\le (1+\nu)|\alpha\chi|$ yield $|\alpha|\ge M_0^{-7}$; circle derivative estimates extend $|a_+|\ge M_0^{-7}/2$ to $\dist(z,[-1,1])\le M_0^{-10}$, $|d|\le M_0^{-10}$, where $|H_{\mathrm{f}}|,|J_{\mathrm{f}}|\le M_0^2$, $|G_{\mathrm{f}}|\le M_0^{11}$, and $|H_{\mathrm{f}}(d)-H_{\mathrm{f}}(0)|\le M_0^3|d|$.
+
+Taking each independent variable $(q_{\mathrm{f}},L_{\mathrm{f}},d)$ in~\eqref{eq:exact_conn} inside the polydisk of radius $r_0=M_0^{-40}$ with $\dist(s,[0,1])\le M_0^{-13}$, the normalization $P_{+,1}(0,0)=1$ and $D_e(1)=R_0(1)$ fixes $H_{\mathrm{f}}(0,\eta,z)=U_0\eta-B_0(z-1/4)$ with $1<U_0<B_0<10^6$ (so $|\partial_\eta H_{\mathrm{f}}(0)|,|\partial_z H_{\mathrm{f}}(0)|>1>M_0^{-1}$). Hence the cloud perturbation at $z=0$ is $\le M_0^{12}r_0$, strictly dominated by the linear term on $|\eta-\eta_*|=M_0^{-12}$ (isolating the unique holomorphic cloud $\hat\eta$, real for real inputs). Setting $\eta=\hat\eta-s$, the perturbation on $|z-z_0|=M_0^{-12}$ is $<M_0^{14}r_0$, strictly dominated by $B_0 M_0^{-12}$ and isolating the unique simple root $Z_{\mathrm{f}}$ with $Z_{\mathrm{f}}(0)\equiv 0$ and $\ImP Z_{\mathrm{f}}|_{q_{\mathrm{f}}=0}\equiv 0$. Dividing the reflected imaginary part sequentially by $s$ and $q_{\mathrm{f}}$ on the half-polydisk bounds the holomorphic extension of $E$ by $M_0^{58}$, proving uniform absolute convergence of~\eqref{eq:threevar}.
+
+\subsection{Positive-gap continuation for \cref{thm:thm10_local}}\label{app:thm10_step}
+On the neighborhood $\dist(z,[-0.79,0])\le 0.002$, $|\eta-(z-1/4)/l_{\mathrm{s}}|\le 0.04$ with $0<d\le D_{\max}=2\times 10^{-6}$, the angular branch~\eqref{eq:ang_gersh} obeys $|A'|<1.1$, $|A''|<1.2$, and $|C_p-(b(b+1)+1)|\le 8d$ (where $C_p=A+vp_{\mathrm{h}}^2+a^2\omega^2-2a\omega$). With $t_{\mathrm{c}}=y/(1+y)$, $h_i=2p_{\mathrm{h}}z$, $g_i=2p_{\mathrm{h}}(\omega-z)$, and $\rho_{\mathrm{h}}=-ih_i$, factoring $t_{\mathrm{c}}^{\rho_{\mathrm{h}}}(1-t_{\mathrm{c}})^{-b}\sum c_n t_{\mathrm{c}}^n$ yields the exact recurrence $c_{n+1}=m_n c_n+\sum_{j=1}^n e_j c_{n-j}/[(n+1)(n+1+2\rho_{\mathrm{h}})]$, where $e_j$ are the coefficients of $[C_p-b-b^2-(h_i+g_i)^2]t_{\mathrm{c}}/(1-t_{\mathrm{c}})+[2vp_{\mathrm{h}}d-2\omega d(h_i+g_i t_{\mathrm{c}})]t_{\mathrm{c}}/(1-t_{\mathrm{c}})^2+d^2(v-\omega^2 t_{\mathrm{c}})t_{\mathrm{c}}^2/(1-t_{\mathrm{c}})^3$. Since $|h_i+g_i-1|\le 1.59d$, $|g_i|\le 2.59$, $|n+1+2\rho_{\mathrm{h}}|\ge 0.98(n+1)$, and the zero-gap ratio $m_n^0=(n-b-i)(n-b+i-4iz)/[(n+1)(n+1-4iz)]$ satisfies $|m_0^0|<2.3$ and $|m_n^0|\le 1$ for all $n\ge 1$ (as $|n-b-i|\le n+0.18$ for $n=1$, $\le n-0.09$ for $n\ge 2$, and $|n-b+i-4iz|\le |n+1-4iz|+1$), we have $|m_n-m_n^0|\le 21d/(n+1)$ and $|e_j|\le d(12+5j+2\times 10^{-6}j^2)$. Induction with $r_i=1.001$ gives $|c_n|\le 3r_i^n$ and $|c_{n+1}-c_{n+1}^0|\le (21+45n)r_i^n d$ (since $21/(n+1)+(12n+2.51n(n+1))/[0.98(n+1)^2]<15$ and $45D_{\max}<0.003$). Summing at $t_{\mathrm{c}}=2/3$ gives
+\[
+|F_d-F_0| < 224d,\qquad |t_{\mathrm{c}}F_d'-t_{\mathrm{c}}F_0'| < 1216d,\qquad |L_d-L_0| < 360d,
+\]
+and Cauchy circles of radii $0.001$ in $z$ and $0.05$ in $\eta$ give $|\partial_z L_d|<1.7$, $|\partial_\eta L_d|<0.02$.
+
+For the limiting inner Riccati function $H_{\mathrm{r}}=yf_{\mathrm{in}}'/f_{\mathrm{in}}-b$ on $y\ge 2$, the exact equation $yH_{\mathrm{r}}' = -(2b+y/(1+y)+H_{\mathrm{r}})H_{\mathrm{r}} - b^2/(1+y) + y(1-4z-4z^2/y)/(1+y)^2$ has forcing with strictly positive real part ($\ge (0.99\cdot 2/3-b^2)/(1+y)>0$) and modulus $\le 4.58/(1+y)$ (and $z$-derivative modulus $\le 4.1/(1+y)$). Since $-H_{\mathrm{r}}^2$ has nonnegative real part at any first contact $\ReP H_{\mathrm{r}}=0$, $\ReP H_{\mathrm{r}}>0$ persists from~\eqref{eq:disks_36}; integrating with factor $y^\nu(1+y)$ and dropping nonnegative damping yields $|H_{\mathrm{r}}|\le 6/(1+y)$ and $|H_{\mathrm{r},z}|\le 5.5/(1+y)$ (as $4.58/\nu<6$, $4.1/\nu<5.5$, and $3\cdot 0.31<6$). Hence $|(\log|\alpha|)'|\le 2.4+5.5\log(3/2)<4.7$ on real $z\in[-0.79,0]$.
+
+On $[2d,6]$, subtracting the logarithmic equations for $\delta_{\mathrm{tr}}=xY_i'/Y_i-b-H_{\mathrm{r}}(x/d)+\beta x$ gives $x\delta_{\mathrm{tr}}'=-(2b+x/(x+d)+2H_{\mathrm{r}}-2\beta x+\delta_{\mathrm{tr}})\delta_{\mathrm{tr}}+[dx/(x+d)](D_d+\beta(1+\nu)+2\beta(y+1)H_{\mathrm{r}}-\beta^2 x)$ with bracket bounded by $15+1.8x+0.41x^2$. At $x=2d$, $\delta_{\mathrm{tr}}(2d)=L_d-L_0+2\beta d$ obeys $|\delta_{\mathrm{tr}}(2d)|<361d$, with transport factor $\le 1.5(2d/x)^{1+\nu-0.002}e^{0.324x}$ and forcing integral $\le (15+1.8x+0.41x^2)\int_0^1 u^{0.765}e^{0.324x(1-u)}\,du<55$, giving $|\delta_{\mathrm{tr}}|\le d[55+550(2d/x)^{1.76}e^{0.324x}]<0.002$ (using $\nu-0.002>0.765$). On $x\ge 6$, the exterior Riccati forcing has modulus $\le d(0.42+1.8/x+8/x^2+4.5/x^3)$ against kernel integrals $\le (15.4,8,4.7,3.1)\cdot 6^{-j}$, giving a contraction on $|h_e|\le 11d$. Integrating these bounds gives $|V^2-1|\le d[13/x+111\log(6/x)]$ on $[2d,6]$, $|V^2-1|\le 22d(x-6)e^{22d(x-6)}$ on $x\ge 6$ (where $V=Y/R_0$), and $|\log|d^b Y_i(6)/(\alpha R_0(6))||\le d[150+1+330+55\log(3/d)+1]<0.00254$. Differentiating the mismatch identity $N_0\partial_\theta \widetilde{M}_d = 3Y(2d)^2\partial_\theta L_d+\int_{2d}^\infty(\partial_\theta Q_d/d)Y^2\,dx$ ($\theta\in\{\eta,z,\eta+l_{\mathrm{s}}z\}$), the exact derivatives after division are $r^2+a^2 A'$ and $2a^2\omega(1-A')-2a-2B_r L_r$ (with $B_r=x^2+2x+2+(1+x)d$ and $L_r=[\omega(x+2p_{\mathrm{h}})+2p_{\mathrm{h}}dz/x]/(x+d)$ obeying $|L_r-1/2-1/x|\le d(1.05+2.2/x+2.61/x^2)$). Writing \leavevmode\phantomsection\label{nt:RvSw}$R_v:=(1+x)^2+j_{\mathrm{a}}$ and $S_w:=x^2+4x+7+j_{\mathrm{a}}+4/x$ for the two brackets in $P_*$, the errors in $\partial_\theta Q_d/d$ relative to $R_v$ and $-S_w$ are bounded by $d(x+5)$ and $d(3x^2+11x+30+24/x+11/x^2)$ respectively. In the three directions $(\eta,z,\eta+l_{\mathrm{s}}z)$, retaining exact cancellation in $R_v-l_{\mathrm{s}} S_w$ bounds the limiting weight coefficients $c_j$ in powers $x^j$ ($j=-1,0,1,2$; set $c(x)=\sum_{j=-1}^2 c_j x^j$) by $(0,2,2,1)$, $(4,8,4,1)$, and $(3.1,4.5,1.1,0.25)$, and the derivative-error coefficients $k_j$ (divided by $d$) in powers $x^j$ ($j=-2,-1,0,1,2$) by $(0,0,5,1,0)$, $(11,24,30,11,3)$, and $(9,19,29,10,2.4)$. For the normalized moments $m_j(d)=N_0^{-1}\int_{2d}^\infty x^j R_0(x)^2 e^{22dx}\,dx$, extending to $x\ge 0$ and setting $d=D_{\max}$ gives $m_j(d)\le w_j$ uniformly on $(0,D_{\max}]$ for $j\in\{-1,0,1,2,3\}$ with $(w_{-1},w_0,w_1,w_2,w_3)=(0.43,1.01,5.5,47.3,552)$, while for $j=-2$ dropping $e^{-(2\beta-22d)x}\le 1$ gives $d\,m_{-2}(d)\le [2^{\nu-1}/((1-\nu)N_0)]d^\nu\le 11.4\,D_{\max}<w_{-2}D_{\max}$ uniformly on $(0,D_{\max}]$ with $w_{-2}=17.6$ (as $d^\nu$ increases with $d$). Moreover the logarithmic integrals $J_{\mathrm{log}}=111\int_0^6 c(x)x^\nu\log(6/x)\,dx$ are bounded in the three directions by $(13000,25000,11000)$, and the boundary plus $[0,2d]$ omitted terms by $8d^\nu<0.00036$; summing $8(0.000044)+D_{\max}[13\sum c_j w_{j-1}+J_{\mathrm{log}}/5+22\sum c_j w_{j+1}+1.01\sum k_j w_j]$ yields $|\widetilde{M}_{d,\eta}-U_0/N_0|<0.035<0.036$, $|\widetilde{M}_{d,z}+B_0/N_0|<0.049<0.050$, and $|\widetilde{M}_{d,\eta}+l_{\mathrm{s}}\widetilde{M}_{d,z}|<0.017<0.018$. At $\eta=\eta_c-s$ ($|\eta_c-\eta_*|<0.01$), integrating the directional bound gives $|\widetilde{M}_d(\eta,z_0)|\le 0.018s$, so on $|z-z_0|=0.00026s$ we have $|\widetilde{M}_d+(B_0/N_0)(z-z_0)|\le (0.018+0.050\cdot 0.00026)s<(B_0/N_0)\cdot 0.00026s$ ($B_0/N_0>76$), isolating the unique simple root; finally $|\log(1+E)|\le D_{\max}/2+0.00026/(0.755-0.00026)+2(4.7)(0.00026)+2(0.00254)+0.050/(76-0.050)<0.0086$, giving $|E|<0.009$.
+
+\subsection{Analytic error boxes and polydisk bound for \cref{thm:thm12_crossing}}\label{app:thm12_boxes}
+On the polydisks of radius $0.01$ around $(\hat e(\tau),0)$ and $(\hat e(\tau)-1,\hat z(\tau))$ ($|\tau|\le 10^{17}$, and at $d=0.00013,0.000133$), we have $0.000129<|d|<0.000134$, $|\eta|<1.4$, $|z|<0.78$, $|\ImP z|<0.011$, and $|A-2|\le 0.03$.
+\begin{enumerate}
+\item \emph{Outer truncation ($10^{-62}$).} On $x\ge 6$, the exterior Riccati forcing has modulus $<5.5|d|$ and kernel integral $<15.4$, preserving $|h_e|\le 0.02$ with Lipschitz constant $<0.62$. Comparing the exact solution to the truncated solution with $h_e(600)=0$ yields a homogeneous first-order ODE with damping $\ge 2\beta-0.04-0.000134/36$ and $(x/600)^{2+\nu}$ prefactor, so at $x=6$ the error in $6(D_e'/D_e)$ is bounded by $6(0.02)100^3\exp[-(2\beta-0.04-0.000134/36)594]<10^{-62}$.
+\item \emph{Horizon and infinity Frobenius majorant ($|c_n|<10^{12}4^n$ for all $n\ge 1$, tail $10^{-175}$).} In $\delta_{\mathrm{h}}^2 R''+\delta_{\mathrm{h}}\delta_{\mathrm{h}}' R'+S_{\mathrm{h}} R=0$ with $\delta_{\mathrm{h}}=y(y+1)$ and $S_{\mathrm{h}}=H_r^2-\delta_{\mathrm{h}}C$, every coefficient of $S_{\mathrm{h}}$ has modulus $<10$ and $\ReP(33+2\rho_{\mathrm{h}})\ge 0.95\cdot 33$ (hence $|n+2\rho_{\mathrm{h}}|\ge 0.95n$ for all $n\ge 33$). At step $n$, the four-term recurrence denominator has modulus $\ge 0.95n^2$ and each numerator multiplier has modulus $\le 2(n+2)^2+3(n+2)+10$. Because $\frac{2(n+2)^2+3(n+2)+10}{0.95n^2}\sum_{j\ge 1}4^{-j}=\frac{2+11/n+24/n^2}{2.85}$ decreases strictly for $n\ge 1$ and equals $0.8264<1$ at $n=33$, verifying $|c_n|<10^{12}4^n$ for $1\le n\le 32$ establishes $|c_n|<10^{12}4^n$ for \emph{all} $n\ge 1$ by induction (and identically for the two-term recessive infinity series $d_n$ where $|n+1+\nu|\ge n$). At $y=1/16$ (resp.\ $1/y=1/16$) and degree $320$, the omitted value and Euler-derivative tails are bounded by $10^{12}\sum_{n\ge 321}(n+2)4^{-n}=10^{12}\cdot 4^{-320}(323/3+1/9)<10^{-175}$.
+\item \emph{Ordinary Taylor step box ($10^{-155}$).} On each centered step $t=(x-X)/X$ with $|t|\le 5/8$ ($X\le 600$), the rescaled potential satisfies $|gQ_d|\le 20+1.1|x|+0.028|x|^2$ ($g=x/(x+d)$), giving first-order system row sums $\le 166$ on $(R,R_t/160)$ (and $|gQ|\le 9$ in the scaled inner ODE). Radial Gronwall integration bounds $|R|,|R_t/160|\le e^{166(5/8)}(|R(0)|+|R_t(0)|)$ on $|t|\le 5/8$; Cauchy's coefficient estimate at radius $5/8$ evaluated at $|t_{\mathrm{step}}|\le 1/8<0.1251$ gives the degree-$300$ tail bound $e^{166(5/8)}\sum_{n\ge 301}(1+n/0.1251)(0.1251/(5/8))^n<10^{-155}$ times $|R(0)|+|R_t(0)|$.
+\item \emph{Polydisk bound ($|\cD|<10^{23}$).} In the horizon series, $(37/0.95)\sum_{j\ge 1}64^{-j}<1$ proves $|c_n|\le 64^n$ for all $n\ge 1$, giving $\max(|Y|,|yY_y|)<20$ at $y=1/128$. Along $x=dy$ to $y=6/d_-$, $|gQ_d|\le 5$ for $|x|\le 1$ and $\le 32<6^2$ for $1\le|x|\le 6.01$; because the radial damping $y/(1+y)$ is nonnegative, log-radial Gronwall growth in the Euclidean norm $\sqrt{|R|^2+|R_s/K|^2}$ ($s=\log x$) with $K=\sqrt{5}$ then $K=6$ gives norm $\le 20(128/0.000129)^{\sqrt{5}}(6.01)^6$, and the straight segment from $6d/d_-$ to $6$ (log length $<0.001$, row sum $<50$) adds at most a factor $2$; combining with $|6 D_e'/D_e|<10$ yields $|\cD|<10^{23}$.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+The \texttt{python-flint} ARB certification script (\texttt{code/\allowbreak certify\_\allowbreak superradiance.py}), figure generator (\texttt{code/\allowbreak plot\_\allowbreak figures.py}), summary output (\texttt{code/\allowbreak certification\_\allowbreak summary.json}), certified tables (\texttt{data/\allowbreak local\_\allowbreak disks.csv}, \texttt{data/\allowbreak targets.csv}, \texttt{data/\allowbreak certified.csv}), and primary catalog extracts (\texttt{data/\allowbreak primary\_\allowbreak catalogs.json}) are posted at \url{https://github.com/yspennstate/kerr-superradiance-crossing-count}. A description of the Math Brain method is available at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the mathematical proofs and literature checks. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25 December 2026) re-verified all $17$ arXiv references via the live arXiv API, downloaded the four primary observational PDFs~\cite{GWTC3,MNS13,Zha21,Zdz24} and extracted their verbatim catalog tables, re-implemented from the equations of the manuscript and executed the exact rational and $768$-bit \texttt{python-flint} ARB certifications (\texttt{code/\allowbreak certify\_\allowbreak superradiance.py}) and eight-figure script (\texttt{code/\allowbreak plot\_\allowbreak figures.py}), and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 25 December 2026) reviewed the mathematical arguments, the style, and the figures. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BXZ22} S.-S.~Bao, Q.-X.~Xu, and H.~Zhang, Improved Analytic Solution of Black Hole Superradiance, arXiv:2201.10941v2 (2022).
+
+\bibitem{BG26} J.~A.~B.~Baybay and K.~T.~Grosvenor, Exact Regions of Superradiant Instability of Kerr-Newman Black Holes and Massive Scalar Fields, arXiv:2510.21256v4 (2026).
+
+\bibitem{Che26} W.-X.~Chen, Distinct thresholds for exterior wells and synchronized scalar clouds on Kerr, arXiv:2612.12158v1 (2026).
+
+\bibitem{Dol07} S.~R.~Dolan, Instability of the massive Klein-Gordon field on the Kerr spacetime, arXiv:0705.2880v2 (2007).
+
+\bibitem{Hod12} S.~Hod, Stationary Scalar Clouds Around Rotating Black Holes, arXiv:1211.3202v2 (2012).
+
+\bibitem{Hod13} S.~Hod, Stationary resonances of rapidly-rotating Kerr black holes, arXiv:1311.5298v1 (2013).
+
+\bibitem{Hod16} S.~Hod, The superradiant instability regime of the spinning Kerr black hole, arXiv:1606.02306v1 (2016).
+
+\bibitem{HH09} S.~Hod and O.~Hod, Analytic treatment of the black-hole bomb, arXiv:0910.0734v1 (2009).
+
+\bibitem{HLZL18} Y.~Huang, D.-J.~Liu, X.-h.~Zhai, and X.-z.~Li, On the instability for massive scalar fields in Kerr-Newman spacetime, arXiv:1807.06263v1 (2018).
+
+\bibitem{GWTC3} The LIGO Scientific Collaboration, the Virgo Collaboration, and the KAGRA Collaboration, GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo During the Second Part of the Third Observing Run, arXiv:2111.03606v3 (2023).
+
+\bibitem{MNS13} J.~E.~McClintock, R.~Narayan, and J.~F.~Steiner, Black Hole Spin via Continuum Fitting and the Role of Spin in Powering Transient Jets, arXiv:1303.1583v2 (2013).
+
+\bibitem{RRB24} M.~Richartz, J.~L.~Rosa, and E.~Berti, Bounds on the mass of superradiantly unstable scalar fields around Kerr black holes, arXiv:2405.01003v2 (2024).
+
+\bibitem{Ros10} J.~G.~Rosa, The extremal black hole bomb, arXiv:0912.1780v2 (2010).
+
+\bibitem{SR14} Y.~Shlapentokh-Rothman, Exponentially growing finite energy solutions for the Klein-Gordon equation on sub-extremal Kerr spacetimes, arXiv:1302.3448v3 (2014).
+
+\bibitem{XH25} N.~Xie and F.~P.~Huang, Self-interaction effects on the Kerr black hole superradiance and their observational implications, arXiv:2503.10347v2 (2025).
+
+\bibitem{Zdz24} A.~A.~Zdziarski, S.~Chand, S.~Banerjee, M.~Szanecki, A.~Janiuk, P.~Lubinski, A.~Niedzwiecki, G.~Dewangan, and R.~Misra, What Is the Black Hole Spin in Cyg X-1?, arXiv:2402.12325v2 (2024).
+
+\bibitem{Zha21} X.~Zhao, L.~Gou, Y.~Dong, X.~Zheng, J.~F.~Steiner, J.~C.~A.~Miller-Jones, A.~Bahramian, J.~A.~Orosz, and Y.~Feng, Re-estimating the Spin Parameter of the Black Hole in Cygnus X-1, arXiv:2102.09093v1 (2021).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.345\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.145\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$M$, $a$, $m$, $e$, $p_{\mathrm{h}}$, $q_{\mathrm{h}}$, $d$, $x$, $\Delta$ & Black hole mass ($M=1$), dimensionless spin, azimuthal number, $\sqrt{1-a^2}$, horizon radii $1\pm e$, horizon gap $2e$, shifted radius $r-p_{\mathrm{h}}$, and $x(x+d)$ & \cref{sec:scope} & Def., \hyperref[nt:kerrbasic]{p.~\pageref*{nt:kerrbasic}} \\[8pt]
+$k$, $h$, $\mu$, $v$, $\omega$, $z_{\mathrm{a}}$, $A$, $Q$ & Synchronization frequency $ma/(2p_{\mathrm{h}})$, $k^2$, scalar mass, $\mu^2$, complex mode frequency, angular parameter $a^2(v-\omega^2)$, separation constant, and radial potential & \cref{sec:scope} & (\ref*{eq:sep_sys}), \hyperref[eq:sep_sys]{p.~\pageref*{eq:sep_sys}} \\[8pt]
+$u$, $P_{\mathrm{a}}$, $B_{\mathrm{r}}$, $S$, $R$ & Angular cosine $\cos\theta$, $1-u^2$, $r^2+a^2$, angular eigenfunction, and radial eigenfunction & \cref{sec:scope} & (\ref*{eq:sep_sys}), \hyperref[eq:sep_sys]{p.~\pageref*{eq:sep_sys}} \\[8pt]
+$A_0(z_{\mathrm{a}})$, $t$, $V_t$, $E_t$, $L(t)$ & Lowest real angular eigenvalue, squared-mass excess $v-h$, synchronized radial potential, quadratic form, and its spectral infimum & \cref{sec:scope} & (\ref*{eq:Et_form}), \hyperref[nt:A0Lt]{p.~\pageref*{nt:A0Lt}} \\[8pt]
+$N(v)$, $t_*$, $v_c$ & Joint multiplicity count of growing separated modes, unique zero of $L(t)$, and top cloud squared mass $h+t_*$ & \cref{sec:main_thms} & Thm.~\ref*{thm:global_count}, \hyperref[eq:global_count]{p.~\pageref*{eq:global_count}} \\[8pt]
+$n_{\mathrm{q}}$, $D_{\mathrm{q}}$, $\beta_-$, $\beta_+$, $b_{\mathrm{u}}$, $L_\mu$, $U_\mu$ & $m+1$, $2m+1$, explicit lower and upper width roots, auxiliary parameter, and explicit mass bounds $\sqrt{h+\beta_\pm^2}$ & \cref{sec:main_thms} & Thm.~\ref*{thm:windows}, \hyperref[nt:betapm]{p.~\pageref*{nt:betapm}} \\[8pt]
+$H_m$, $c_{\mathrm{ex}}$, $F_m$, $T_m$, $M\mu_{\sup}$ & Extremal squared synchronization $m^2/4$, extremal exponent function, ceiling equation, unique positive root, and sharp all-spin ceiling & \cref{sec:main_thms} & Thm.~\ref*{thm:ceiling}, \hyperref[nt:HTm]{p.~\pageref*{nt:HTm}} \\[8pt]
+$T$, $v_0$, $\beta$, $b$, $\nu$, $R_0$, $j_{\mathrm{a}}$, $N_0$, $U_0$, $B_0$, $l_{\mathrm{s}}$ & Dipole limit $T_1$, $1/4+T$, $\sqrt{T}$, $c_{\mathrm{ex}}(T)-1$, $2b$, extremal ground profile $x^b e^{-\beta x}$, $A_0'(T)$, norm, mass/frequency moments, and cloud slope $U_0/B_0$ & \cref{sec:main_thms} & Def., \hyperref[nt:nearext]{p.~\pageref*{nt:nearext}} \\[8pt]
+$y$, $f_{\mathrm{in}}$, $f_\pm$, $\alpha$, $\chi$, $G_1$, $\zeta$ & Inner coordinate $x/d$, inner equation~\eqref{eq:inner_ode} unit ingoing wave, infinity basis, connection coefficients, ratio $-(1+\nu)\chi/\alpha$, and scaled frequency offset $(\omega-k)/d$ & \cref{sec:main_thms} & (\ref*{eq:inner_ode}), \hyperref[nt:G1]{p.~\pageref*{nt:G1}} \\[8pt]
+$s$, $\eta$, $\eta_*$, $\eta_0$, $z_0$, $I_{\mathrm{g}}$, $D_{\mathrm{g}}$, $a_1$, $K_0$ & Scaled mass detuning $(v_c-v)/d$, $(v-v_0)/d$, $-1/(4l_{\mathrm{s}})$, $\eta_*-s$, $-l_{\mathrm{s}}s$, $\ImP G_1$, $\ReP(G_1-G_1(0))$, $(b^2-1+4z)/(2b)$, and logarithmic residual constant & \cref{sec:main_thms} & Cor.~\ref*{cor:frac_log}, \hyperref[eq:frac_log]{p.~\pageref*{eq:frac_log}} \\[8pt]
+$P_{\mathrm{lead}}$, $q_{\mathrm{f}}$, $L_{\mathrm{f}}$, $E(d,s)$, $C_1,\dots,C_5$, $\cR$ & Leading growth profile, $d^\nu$, $d\log(1/d)$, signed relative growth discrepancy, three-variable expansion coefficients, and analytic remainder & \cref{sec:main_thms} & Thm.~\ref*{thm:threevar}, \hyperref[nt:Erel]{p.~\pageref*{nt:Erel}} \\[8pt]
+$T^{(2)}$ & Sharp uniform one-node single-mode uniqueness threshold for $m=1$ & \cref{sec:main_thms} & Thm.~\ref*{thm:uniqueness}, \hyperref[nt:T2]{p.~\pageref*{nt:T2}} \\[8pt]
+$C_{\mathrm{s}}$, $\beta_{\mathrm{s}}$, $S_\mu$ & Fixed-spin uniqueness auxiliary constant, width root, and guaranteed single-mode lower edge $\sqrt{h+\beta_{\mathrm{s}}^2}$ & \cref{sec:main_thms} & Cor.~\ref*{cor:fixed_spin_uniq}, \hyperref[nt:Smu]{p.~\pageref*{nt:Smu}} \\[8pt]
+$d_-$, $d_+$, $\delta_d$, $d_\times$ & Validated one-percent crossing bracket endpoints, width $10^{-25}$, and unique interior crossing gap & \cref{sec:main_thms} & Thm.~\ref*{thm:thm12_crossing}, \hyperref[eq:thm12_derivs]{p.~\pageref*{eq:thm12_derivs}} \\[8pt]
+$G_{\mathrm{a}}$, $W_{\mathrm{r}}$, $\cP(\omega,v)$, $\lambda_\infty$, $J_\infty$, $D_\infty$, $J_0$ & Angular determinant, radial Wronskian, holomorphic contour product, infinity decay rate $\sqrt{v-\omega^2}$, asymptotic prefactor, decaying branch, and angular Dirichlet form & \cref{sec:det_setup} & Def., \hyperref[nt:GWdet]{p.~\pageref*{nt:GWdet}} \\[8pt]
+$y_{\mathrm{u}}$, $a_0$, $W_0$ & Shifted radius $r-1$ in upper-bound comparison, lowest angular diagonal $2+T/5$, and dipole Schur perturbation norm & \cref{sec:count_proofs} & Def., \hyperref[nt:yuW0]{p.~\pageref*{nt:yuW0}} \\[8pt]
+$H_0$, $Q_0$, $\cM_d$, $D_x$, $H_{\mathrm{f}}$, $G_{\mathrm{f}}$, $J_{\mathrm{f}}$, $V_\pm$, $\lambda_\pm$, $h_1$, $g_1$, $Z_d$ & Inner flux counterterm, extremal radial potential, unnormalized $x=1$ mismatch, bidisk Euler operator, three-variable connection functions, Fuchsian columns, exponent shifts, and first-order expansion terms & \cref{sec:threevar} & (\ref*{eq:mismatch}), \hyperref[eq:exact_conn]{p.~\pageref*{eq:exact_conn}} \\[8pt]
+$D_{\max}$, $t_{\mathrm{c}}$, $F_d$, $L_d$, $\widetilde{M}_d$, $\lambda_2$, $B_2$, $\phi_2$ & Local gap cap $2\times 10^{-6}$, $y/(1+y)$, ingoing factor, logarithmic derivative at $y=2$, $N_0$-normalized $x=6$ mismatch, and extremal one-node test parameters & \cref{sec:validated} & (\ref*{eq:disks_36}), \hyperref[nt:D35]{p.~\pageref*{nt:D35}} \\[8pt]
+$R_v$, $S_w$ & Extremal radial derivative brackets $(1+x)^2+j_{\mathrm{a}}$ and $x^2+4x+7+j_{\mathrm{a}}+4/x$ in $P_*$ & \cref{app:thm10_step} & Def., \hyperref[nt:RvSw]{p.~\pageref*{nt:RvSw}} \\[8pt]
+$\cD$, $P_1$, $a_L'(1)$ & Unnormalized $x=6$ shooting determinant, leading unit-detuning constant $2l_{\mathrm{s}}/(B_0|\alpha(-l_{\mathrm{s}})|^2)$, and log-amplitude derivative at $s=1$ & \cref{sec:validated} & Proof, \hyperref[nt:Dmatch]{p.~\pageref*{nt:Dmatch}} \\[8pt]
+$E_b$, $\cC_{\mathrm{peV}}$, $\tau_{90}$ & Scalar rest energy in $\mathrm{peV}$, conversion factor $10^{12}\hbar/T_\odot$, and conditional $90$-$e$-fold linear growth timescale & \cref{sec:catalogs} & Def., \hyperref[nt:EbC]{p.~\pageref*{nt:EbC}} \\
+\end{longtable}}
+
+\end{document}
