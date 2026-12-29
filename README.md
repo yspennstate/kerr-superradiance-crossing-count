@@ -19,7 +19,7 @@ Key results established in the paper:
 
 ## Repository layout
 
-- `tex/main.tex`, `tex/main.pdf`: Full LaTeX manuscript and compiled PDF (including linked Notation table).
+- `tex/main.tex`, [`tex/main.pdf`](tex/main.pdf): Full LaTeX manuscript and compiled PDF (including linked Notation table).
 - `tex/figures/`: All 8 vector PDF figures.
 - `code/certify_superradiance.py`: Independent exact rational + $768$-bit `python-flint` ARB certification of Theorems 1.2–1.11 and Corollaries 1.4, 1.6, 1.10.
 - `code/plot_figures.py`: Reproduces all 8 figures from `code/certification_summary.json` and `data/primary_catalogs.json`.
